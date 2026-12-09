@@ -1,133 +1,205 @@
-# EnquiryAI – Intelligent Business Enquiry Assistant
+<div align="center">
 
-An AI-powered business enquiry assistant built using **Python and Google Gemini**. EnquiryAI understands customer enquiries, identifies their intent, and generates contextual responses to help businesses handle customer interactions more efficiently.
+# ░▒▓ ENQUIRY.AI ▓▒░
 
-## Overview
+### `YUVARAJ.EXE // AI ENGINEERING QUEST`
 
-Businesses receive customer enquiries every day, but manually understanding and responding to each enquiry can consume valuable time.
+<img src="https://readme-typing-svg.demolab.com?font=Courier+New&weight=700&size=17&duration=2500&pause=900&color=FF6B00&center=true&vCenter=true&width=650&lines=INITIALIZING+ENQUIRYAI...;CUSTOMER+INTELLIGENCE+SYSTEM+ONLINE;POWERED+BY+PYTHON+%2B+GEMINI;TURNING+ENQUIRIES+INTO+INTELLIGENCE." />
 
-**EnquiryAI** explores how Large Language Models (LLMs) can simplify this process by automatically understanding customer messages, identifying what customers are looking for, and generating relevant responses.
+<br>
 
-## Features
+**[ AI ENGINEERING ]** &nbsp; **[ BUSINESS AUTOMATION ]** &nbsp; **[ LLM APPLICATIONS ]**
 
-- **AI-Powered Responses:** Generates professional and context-aware responses to customer enquiries.
-- **Intent Detection:** Identifies the purpose of customer messages.
-- **Business Understanding:** Understands customer requirements, services, and budget information.
-- **Prompt Engineering:** Uses structured instructions to guide AI responses.
-- **Gemini API Integration:** Connects Python applications with Google's Gemini models.
+<br>
 
-## Intent Categories
+![Python](https://img.shields.io/badge/PYTHON-FF6B00?style=for-the-badge&logo=python&logoColor=black)
+![Gemini](https://img.shields.io/badge/GEMINI-1A1A1A?style=for-the-badge&logo=googlegemini&logoColor=FF6B00)
+![Status](https://img.shields.io/badge/STATUS-IN%20DEVELOPMENT-FF6B00?style=for-the-badge)
+![License](https://img.shields.io/badge/PROJECT-PORTFOLIO-1A1A1A?style=for-the-badge)
 
-EnquiryAI currently identifies the following customer intents:
+<br>
 
-| Intent | Description |
-|---|---|
-| Service Request | Customer looking for a service |
-| Pricing Enquiry | Customer asking about pricing |
-| Meeting Request | Customer requesting a meeting |
-| General Enquiry | General questions about a business |
-| Partnership | Partnership or collaboration enquiries |
-| Support Request | Customer requesting assistance |
+`[ PRESS START TO EXPLORE THE PROJECT ]`
 
-## Tech Stack
+</div>
 
-| Technology | Purpose |
-|---|---|
-| Python | Application development |
-| Google Gemini API | AI response generation |
-| Google Gen AI SDK | Gemini API integration |
-| python-dotenv | Environment variable management |
+---
 
-## Project Architecture
+## ▓ 01. GAME OVERVIEW
+
+> **THE MISSION:** Transform ordinary customer enquiries into intelligent business conversations.
+
+Businesses receive enquiries every day. Understanding customer requirements, identifying their needs and responding to each enquiry manually takes time.
+
+**EnquiryAI** is a Python-based AI business assistant powered by Google Gemini.
+
+It analyzes incoming customer messages, detects their intent and generates contextual responses to help businesses handle enquiries more efficiently.
+
+Think of it as an intelligent first-level assistant for business communication.
+
+---
+
+## ▓ 02. PLAYER FEATURES
+
+<div align="center">
+
+| XP | FEATURE | DESCRIPTION |
+|:---:|---|---|
+| +100 | AI Response Engine | Generates professional contextual responses |
+| +150 | Intent Detection | Identifies the purpose of customer enquiries |
+| +100 | Prompt Engineering | Uses structured instructions to guide AI |
+| +100 | Gemini Integration | Connects Python with Google's Gemini models |
+| +100 | Business Understanding | Understands customer requirements and context |
+
+</div>
+
+### ⚡ Available Intent Classes
 
 ```text
-       Customer Enquiry
-              |
-              v
-       Python Application
-              |
-        +-----+------+
-        |            |
-        v            v
-   Intent         Gemini AI
-  Detection       Processing
-        |            |
-        +-----+------+
-              |
-              v
-      Contextual AI Response
-              |
-              v
-       Display to Customer
+╔══════════════════════════════════════╗
+║          INTELLIGENCE DATABASE       ║
+╠══════════════════════════════════════╣
+║                                      ║
+║  [01] SERVICE REQUEST                ║
+║  [02] PRICING ENQUIRY                ║
+║  [03] MEETING REQUEST                ║
+║  [04] GENERAL ENQUIRY                ║
+║  [05] PARTNERSHIP                    ║
+║  [06] SUPPORT REQUEST                ║
+║                                      ║
+╚══════════════════════════════════════╝
 ```
 
-## Project Structure
+---
+
+## ▓ 03. SYSTEM ARCHITECTURE
 
 ```text
-EnquiryAI/
+          ┌──────────────────────┐
+          │   CUSTOMER ENQUIRY   │
+          └──────────┬───────────┘
+                     │
+                     ▼
+          ┌──────────────────────┐
+          │   PYTHON ENGINE      │
+          └──────────┬───────────┘
+                     │
+              ┌──────┴──────┐
+              ▼             ▼
+       ┌────────────┐ ┌────────────┐
+       │   INTENT   │ │   GEMINI   │
+       │ DETECTION  │ │     AI     │
+       └──────┬─────┘ └──────┬─────┘
+              │              │
+              └──────┬───────┘
+                     │
+                     ▼
+          ┌──────────────────────┐
+          │  CONTEXTUAL RESPONSE │
+          └──────────┬───────────┘
+                     │
+                     ▼
+          ┌──────────────────────┐
+          │   CUSTOMER OUTPUT    │
+          └──────────────────────┘
+```
+
+---
+
+## ▓ 04. TECH LOADOUT
+
+<div align="center">
+
+| TECHNOLOGY | ROLE |
+|---|---|
+| Python | Core application |
+| Google Gemini | Language model |
+| Google Gen AI SDK | API integration |
+| python-dotenv | Environment configuration |
+
+<br>
+
+<img src="https://skillicons.dev/icons?i=python,vscode,git,github" />
+
+</div>
+
+---
+
+## ▓ 05. PROJECT DIRECTORY
+
+```text
+ENQUIRY.AI/
 │
-├── main.py
-├── requirements.txt
-├── .env
-├── .gitignore
-└── README.md
+├── main.py              # Main AI engine
+│
+├── requirements.txt     # Dependencies
+│
+├── .env                 # API configuration
+│
+├── .gitignore           # Protected files
+│
+└── README.md            # Project documentation
 ```
 
-## Installation & Setup
+---
 
-### 1. Clone the Repository
+## ▓ 06. INSTALLATION QUEST
+
+### STEP 01 — Clone the repository
 
 ```bash
 git clone https://github.com/Yuvaraj471/enquiry-ai.git
 ```
 
-### 2. Navigate to the Project
+### STEP 02 — Enter the project directory
 
 ```bash
 cd enquiry-ai
 ```
 
-### 3. Create a Virtual Environment
+### STEP 03 — Create virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-### 4. Activate the Virtual Environment
-
-For Windows PowerShell:
+### STEP 04 — Activate environment
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-### 5. Install Dependencies
+### STEP 05 — Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 6. Configure API Key
+### STEP 06 — Configure Gemini API
 
-Create a `.env` file in the project directory:
+Create a `.env` file:
 
 ```env
 GENAI_API_KEY=your_gemini_api_key
 ```
 
-Get your API key from Google AI Studio.
-
-Never upload your API key or `.env` file to GitHub.
-
-### 7. Run the Application
+### STEP 07 — Launch EnquiryAI
 
 ```bash
 python main.py
 ```
 
-## Example
+<div align="center">
 
-**Customer Enquiry:**
+`[ SYSTEM READY ]`
+
+</div>
+
+---
+
+## ▓ 07. GAMEPLAY DEMONSTRATION
+
+### INPUT — CUSTOMER MESSAGE
 
 ```text
 Hi, I run a digital marketing agency.
@@ -135,51 +207,100 @@ I need an AI chatbot for my website.
 My budget is around 50000 rupees.
 ```
 
-**Expected Intent:**
+### AI INTELLIGENCE — DETECTED INTENT
 
 ```text
-Service Request
+╔══════════════════════════════════╗
+║       INTENT DETECTED            ║
+╠══════════════════════════════════╣
+║                                  ║
+║       SERVICE REQUEST            ║
+║                                  ║
+║       CONFIDENCE: AI ANALYSIS    ║
+╚══════════════════════════════════╝
 ```
 
-**AI Response:**
+### OUTPUT — AI RESPONSE
 
-EnquiryAI generates a professional response acknowledging the customer's requirements and asking relevant follow-up questions.
+EnquiryAI generates a professional response that acknowledges the customer's requirements and asks relevant follow-up questions.
 
-*The generated response may vary depending on the AI model.*
-
-## Learning Objectives
-
-This project is part of my journey into AI Engineering.
-
-Through EnquiryAI, I am exploring:
-
-- Large Language Model integration
-- Prompt Engineering
-- Intent Classification
-- AI-powered Business Applications
-- Python API Integration
-- Building practical AI solutions
-
-## Future Improvements
-
-- Structured JSON-based customer information extraction
-- Automated lead qualification
-- AI-powered lead priority scoring
-- Conversation history management
-- SQLite database integration
-- Streamlit dashboard
-- Business CRM integration
-
-## Developer
-
-**Yuvaraj D**
-
-B.Tech – Artificial Intelligence and Data Science
-
-Interested in AI Engineering, LLMs, AI Agents and Business Automation.
-
-[GitHub](https://github.com/Yuvaraj471) | [LinkedIn](https://www.linkedin.com/in/yuvaraj-d-96a105398/)
+*Actual generated responses may vary.*
 
 ---
 
-*Building practical AI solutions, one project at a time.*
+## ▓ 08. DEVELOPMENT ROADMAP
+
+**CURRENT QUEST: BUILDING AN INTELLIGENT BUSINESS ASSISTANT**
+
+- [x] Gemini API Integration
+- [x] AI Response Generation
+- [x] Prompt Engineering
+- [x] Customer Intent Detection
+- [ ] Structured JSON Information Extraction
+- [ ] Automated Lead Qualification
+- [ ] Lead Priority Scoring
+- [ ] SQLite Database Integration
+- [ ] Conversation Memory
+- [ ] Streamlit Dashboard
+- [ ] Business CRM Integration
+
+*New abilities will be unlocked as development progresses.*
+
+---
+
+## ▓ 09. WHAT I'M LEARNING
+
+This project is part of my journey into **AI Engineering**.
+
+Building EnquiryAI gives me practical experience with:
+
+- Large Language Models (LLMs)
+- Gemini API integration
+- Prompt Engineering
+- Intent Classification
+- Python application development
+- AI-powered business solutions
+- Business workflow automation
+
+My goal is to move beyond experimenting with AI models and start building practical systems that solve real business problems.
+
+---
+
+## ▓ 10. DEVELOPER PROFILE
+
+<div align="center">
+
+### PLAYER: YUVARAJ D
+
+**B.Tech Artificial Intelligence & Data Science**
+
+`AI ENTHUSIAST` &nbsp; `AUTOMATION BUILDER` &nbsp; `STARTUP FOUNDER`
+
+<br>
+
+Building intelligent applications, exploring AI agents and turning repetitive business processes into automated workflows.
+
+<br>
+
+[![GitHub](https://img.shields.io/badge/GITHUB-YUVARAJ471-1A1A1A?style=for-the-badge&logo=github&logoColor=FF6B00)](https://github.com/Yuvaraj471)
+[![LinkedIn](https://img.shields.io/badge/LINKEDIN-CONNECT-FF6B00?style=for-the-badge&logo=linkedin&logoColor=black)](https://www.linkedin.com/in/yuvaraj-d-96a105398/)
+
+<br>
+
+```text
+╔══════════════════════════════════════╗
+║                                      ║
+║       YUVARAJ.EXE                    ║
+║                                      ║
+║       QUEST: AI ENGINEERING          ║
+║       STATUS: IN PROGRESS            ║
+║       NEXT LEVEL: AI AGENT ENGINEER  ║
+║                                      ║
+║       KEEP BUILDING. KEEP LEARNING.  ║
+║                                      ║
+╚══════════════════════════════════════╝
+```
+
+### `GAME NOT OVER. MORE QUESTS AHEAD.`
+
+</div>
