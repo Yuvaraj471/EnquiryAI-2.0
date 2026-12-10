@@ -1,5 +1,7 @@
 # Environment and secrets
 .env
+.env.*
+!.env.example
 credentials.json
 token.json
 
@@ -18,3 +20,11 @@ automation.lock
 # Logs
 logs/
 logs_previous.txt
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

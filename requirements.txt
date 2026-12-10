@@ -1,2 +1,12 @@
 google-genai
 python-dotenv
+pandas
+numpy
+scikit-learn
+joblib
+matplotlib
+seaborn
+fastapi
+uvicorn
+streamlit
+pydantic
