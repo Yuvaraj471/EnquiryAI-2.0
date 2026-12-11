@@ -12,7 +12,7 @@
 █████╗  ██╔██╗ ██║██║   ██║██║   ██║██║██████╔╝ ╚████╔╝
 ██╔══╝  ██║╚██╗██║██║▄▄ ██║██║   ██║██║██╔══██╗  ╚██╔╝
 ███████╗██║ ╚████║╚██████╔╝╚██████╔╝██║██║  ██║   ██║
-╚══════╝╚═╝  ╚═══╝ ╚══▀▀═╝  ╚═════╝ ╚═╝╚═╝  ╚═╝   ╚═╝
+╚══════╝╚═╝  ╚═══╝ ╚═▀▀═╝  ╚═════╝ ╚═╝╚═╝  ╚═╝   ╚═╝
 
            [ INTELLIGENT LEAD MANAGEMENT ]
 ```
@@ -180,76 +180,140 @@ Scoring factors include customer budget, project timeline, email availability, a
 
 ---
 
-<div align="center">
+# `05 // SYSTEM BLUEPRINT`
 
-### `05 // SYSTEM BLUEPRINT`
+## HOW THE COMPONENTS COMMUNICATE
 
-`HOW THE COMPONENTS COMMUNICATE`
-
-</div>
-
-#### Main system architecture
+### 1. Main System Architecture
 
 ```mermaid
 flowchart TB
-    A["CUSTOMER ENQUIRY"] --> B["FASTAPI"]
+    User([User])
+    API[FastAPI]
+    Dashboard[Streamlit Dashboard]
+    Worker[Scheduled Follow-up Worker]
 
-    B --> C["ML INTENT ENGINE"]
-    B --> D["GEMINI EXTRACTION"]
-    B --> E["RULE-BASED SCORING"]
-    B --> F["AI RESPONSE GENERATOR"]
+    subgraph Backend["Python Application Layer"]
+        Processing[Enquiry Processing]
+        ML[ML Intent Classification]
+        Gemini[Gemini AI Services]
+        Lead[Lead Scoring and Recommendations]
+        Automation[Automation Logic]
+        Email[Email Management]
+    end
 
-    C --> DB[("SQLITE DATABASE")]
-    D --> DB
-    E --> DB
-    F --> DB
+    DB[(SQLite Database)]
+    Gmail[Gmail API]
 
-    U["STREAMLIT DASHBOARD"] <--> DB
-    U --> G["AI LEAD RECOMMENDATIONS"]
-    U --> H["LEAD ATTENTION CENTER"]
+    User -->|API Submission| API
+    API --> Processing
 
-    H --> I["FOLLOW-UP MANAGEMENT"]
-    W["SCHEDULED WORKER"] --> I
-    I --> J["AI EMAIL DRAFT"]
-    J --> K["HUMAN APPROVAL"]
-    K --> L["GMAIL API"]
-    L --> DB
+    User -->|Dashboard Interaction| Dashboard
+    Dashboard --> Processing
+    Dashboard --> Lead
+    Dashboard --> Automation
+    Dashboard --> Email
+
+    Worker --> Automation
+
+    Processing --> ML
+    Processing --> Gemini
+    Processing --> Lead
+
+    Processing --> DB
+    ML --> DB
+    Lead --> DB
+    Automation --> DB
+    Email --> DB
+
+    Email -->|After Human Approval| Gmail
+    Gmail -->|Send Result| Email
 ```
 
-**Architecture detail:** FastAPI processes API-submitted enquiries. The Streamlit dashboard accesses Python application modules and SQLite directly, rather than using FastAPI as an intermediary.
+**Architecture detail:** FastAPI processes API-submitted enquiries. The Streamlit dashboard accesses Python application modules and SQLite directly, rather than using FastAPI as an intermediary. The scheduled worker also accesses the application modules and database directly.
 
-#### Automation execution
+### 2. Automation Execution
 
 ```mermaid
 flowchart TD
-    A["WORKER START"] --> B["CHECK AUTOMATION LOCK"]
-    B --> C["FETCH FOLLOW-UPS"]
-    C --> D["CHECK PENDING AND DUE"]
-    D --> E["ANALYZE URGENCY"]
-    E --> F["GENERATE GEMINI MESSAGE"]
-    F --> G{"SUCCESS?"}
-    G -->|No| H["RETRY: 2s / 4s"]
-    H --> I["RECORD FAILURE IF EXHAUSTED"]
-    G -->|Yes| J["CHECK DUPLICATE"]
-    J --> K["SAVE PENDING DRAFT"]
-    K --> L["LOG AND RELEASE LOCK"]
-    I --> L
+    Start([Automation Worker Starts])
+    Check[Check Pending Follow-ups]
+    Due{Is Follow-up Due?}
+    Existing{Does Pending Draft Already Exist?}
+    Generate[Generate Follow-up Message Using Gemini]
+    Save[Save Email Draft to SQLite]
+    Skip[Skip Duplicate Draft]
+    Retry{Generation Successful?}
+    Wait[Wait Before Retry]
+    Failure[Log Automation Failure]
+    Next[Process Next Follow-up]
+    More{More Follow-ups?}
+    End([Automation Cycle Ends])
+
+    Start --> Check
+    Check --> Due
+
+    Due -->|No| Next
+    Due -->|Yes| Existing
+
+    Existing -->|Yes| Skip
+    Existing -->|No| Generate
+
+    Generate --> Retry
+    Retry -->|Yes| Save
+    Retry -->|No| Wait
+
+    Wait -->|Retry Available| Generate
+    Wait -->|Retry Limit Reached| Failure
+
+    Save --> Next
+    Skip --> Next
+    Failure --> Next
+
+    Next --> More
+    More -->|Yes| Check
+    More -->|No| End
 ```
 
-#### Human-controlled email workflow
+**Automation detail:** The worker checks due and overdue follow-ups, generates messages, prevents duplicate pending drafts, and records failures when generation cannot be completed.
+
+### 3. Human-Controlled Email Workflow
 
 ```mermaid
-flowchart LR
-    A["AI DRAFT"] --> B["USER REVIEW"]
-    B --> C{"DECISION"}
-    C -->|Reject| D["REJECTED"]
-    C -->|Approve| E["GMAIL API"]
-    E --> F["EMAIL HISTORY"]
+flowchart TD
+    Start([Follow-up Draft Created])
+    Dashboard[Open Email Approval Dashboard]
+    Review[Human Reviews AI-Generated Email]
+    Decision{Approve Email?}
+    Edit[Edit Email Content]
+    Approve[Approve Email]
+    Reject[Reject Email]
+    Send[Send Through Gmail API]
+    Log[(Store Email History in SQLite)]
+    End([Workflow Completed])
+
+    Start --> Dashboard
+    Dashboard --> Review
+    Review --> Decision
+
+    Decision -->|Needs Changes| Edit
+    Edit --> Review
+
+    Decision -->|Yes| Approve
+    Approve --> Send
+    Send --> Log
+
+    Decision -->|No| Reject
+    Reject --> Log
+
+    Log --> End
 ```
+
+**Email workflow detail:** AI generates the email draft, but a human reviews and approves it before the system sends it through the Gmail API. Rejected drafts are not sent.
 
 <div align="center">
 
-`AI GENERATES. HUMAN DECIDES. SYSTEM EXECUTES.`
+**`AI GENERATES. HUMAN DECIDES. SYSTEM EXECUTES.`**
 
 </div>
 
