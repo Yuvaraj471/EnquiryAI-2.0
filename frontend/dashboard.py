@@ -36,6 +36,10 @@ from database.db import (
     update_automation_failure_status
 )
 
+# Initialize SQLite tables immediately after importing the database module.
+# This must happen before importing backend modules that may fail during startup.
+initialize_all_tables()
+
 from backend.email_service import send_email
 
 from backend.automation_draft_manager import (
@@ -59,15 +63,6 @@ from backend.lead_attention import (
 from backend.ai_lead_recommender import (
     generate_ai_lead_recommendation
 )
-
-
-# --------------------------------------------------
-# DATABASE INITIALIZATION
-# --------------------------------------------------
-
-# Ensure all required SQLite tables exist before any dashboard page
-# attempts to read or write database records.
-initialize_all_tables()
 
 
 # --------------------------------------------------
