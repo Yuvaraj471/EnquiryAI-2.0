@@ -21,7 +21,6 @@
 
 <br/>
 
-[![Live Demo](https://img.shields.io/badge/LIVE_DEMO-FF6B00?style=for-the-badge&logo=streamlit&logoColor=black)](https://enquiryai-20-cn7akce8dedunxvmsgwj4a.streamlit.app/)
 [![Source Code](https://img.shields.io/badge/SOURCE_CODE-111111?style=for-the-badge&logo=github&logoColor=FF6B00)](https://github.com/Yuvaraj471/EnquiryAI-2.0)
 [![Developer](https://img.shields.io/badge/DEVELOPER-FF6B00?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Yuvaraj471)
 
@@ -48,7 +47,7 @@
 
 </div>
 
-EnquiryAI 2.0 is an AI-powered business enquiry and lead management platform that transforms unstructured customer enquiries into structured business opportunities.
+EnquiryAI 2.0 is an AI-powered business enquiry and lead management system that transforms unstructured customer enquiries into structured business opportunities.
 
 It combines **Machine Learning, Generative AI, rule-based intelligence, and workflow automation** to help businesses understand customer intent, extract relevant information, qualify leads, generate contextual responses, and manage follow-ups.
 
@@ -126,7 +125,7 @@ Powered by Google Gemini, the system uses generative AI for:
 
 - Structured customer information extraction.
 - Context-aware response generation.
-- Lead recommendations.
+- AI lead recommendations.
 - Follow-up urgency intelligence.
 - Follow-up email message generation.
 
@@ -258,7 +257,65 @@ flowchart LR
 
 <div align="center">
 
-### `06 // COMMAND CENTER`
+### `06 // VISUAL SYSTEM DOCUMENTATION`
+
+`SIX DIAGRAMS // COMPLETE SYSTEM BREAKDOWN`
+
+</div>
+
+#### 01. System Architecture
+
+The overall architecture illustrating the communication between FastAPI, the Machine Learning engine, Gemini, SQLite, the Streamlit dashboard, scheduled automation, and Gmail.
+
+<div align="center">
+<img src="assets/images/1_System_Architecture.png" alt="EnquiryAI 2.0 System Architecture" width="100%"/>
+</div>
+
+#### 02. Enquiry Processing
+
+The end-to-end enquiry processing workflow, including customer input, intent classification, information extraction, lead qualification, database storage, and response generation.
+
+<div align="center">
+<img src="assets/images/2_Enquiry_Processing.png" alt="EnquiryAI Enquiry Processing Workflow" width="100%"/>
+</div>
+
+#### 03. Follow-up Automation
+
+The scheduled automation workflow covering due follow-up detection, urgency analysis, Gemini message generation, retry handling, duplicate prevention, and pending draft creation.
+
+<div align="center">
+<img src="assets/images/3_Followup_Automation.png" alt="EnquiryAI Follow-up Automation Architecture" width="100%"/>
+</div>
+
+#### 04. Approval and Email
+
+The human-in-the-loop email workflow showing AI-generated drafts, user review, approval or rejection, Gmail integration, and email history.
+
+<div align="center">
+<img src="assets/images/4_Approval_and_Email.png" alt="EnquiryAI Email Approval and Sending Workflow" width="100%"/>
+</div>
+
+#### 05. Machine Learning Pipeline
+
+The ML pipeline illustrating data preparation, TF-IDF feature extraction, Logistic Regression training, model evaluation, and enquiry intent prediction.
+
+<div align="center">
+<img src="assets/images/5_ML_Pipeline.png" alt="EnquiryAI Machine Learning Pipeline" width="100%"/>
+</div>
+
+#### 06. Database ER Diagram
+
+The Entity Relationship diagram representing the SQLite database structure and relationships between enquiries, automation drafts, email logs, and automation failures.
+
+<div align="center">
+<img src="assets/images/6_Database_ER.png" alt="EnquiryAI Database Entity Relationship Diagram" width="100%"/>
+</div>
+
+---
+
+<div align="center">
+
+### `07 // COMMAND CENTER`
 
 `THE DASHBOARD MODULES`
 
@@ -281,7 +338,7 @@ flowchart LR
 
 <div align="center">
 
-### `07 // TECHNOLOGY MATRIX`
+### `08 // TECHNOLOGY MATRIX`
 
 </div>
 
@@ -305,12 +362,21 @@ flowchart LR
 
 <div align="center">
 
-### `08 // PROJECT DIRECTORY`
+### `09 // PROJECT DIRECTORY`
 
 </div>
 
 ```text
 EnquiryAI-2.0/
+│
+├── assets/
+│   └── images/
+│       ├── 1_System_Architecture.png
+│       ├── 2_Enquiry_Processing.png
+│       ├── 3_Followup_Automation.png
+│       ├── 4_Approval_and_Email.png
+│       ├── 5_ML_Pipeline.png
+│       └── 6_Database_ER.png
 │
 ├── backend/
 │   ├── ai_lead_recommender.py
@@ -362,7 +428,7 @@ EnquiryAI-2.0/
 
 <div align="center">
 
-### `09 // DEPLOYMENT PROTOCOL`
+### `10 // DEPLOYMENT PROTOCOL`
 
 `INITIALIZE ENQUIRY.AI LOCALLY`
 
@@ -441,7 +507,7 @@ Dashboard:
 
 <div align="center">
 
-### `10 // SECURITY PROTOCOL`
+### `11 // SECURITY PROTOCOL`
 
 </div>
 
@@ -460,7 +526,7 @@ Dashboard:
 
 <div align="center">
 
-### `11 // DEVELOPMENT ROADMAP`
+### `12 // DEVELOPMENT ROADMAP`
 
 </div>
 
@@ -491,7 +557,7 @@ Dashboard:
 
 <div align="center">
 
-### `12 // THE DEVELOPER BEHIND THE SYSTEM`
+### `13 // THE DEVELOPER BEHIND THE SYSTEM`
 
 <img src="https://img.shields.io/badge/DEVELOPER-YUVARAJ_D-FF6B00?style=for-the-badge&logo=github&logoColor=black" />
 
