@@ -1,79 +1,527 @@
-<div align="center">
+ <div align="center">
 
-# ░ ENQUIRY.AI ░
+<img src="https://readme-typing-svg.demolab.com?font=Courier+New&weight=900&size=12&duration=1800&pause=500&color=FF6B00&center=true&vCenter=true&width=650&lines=YUVARAJ471+PRESENTS...;INITIALIZING+ENQUIRY.AI+2.0;INTELLIGENT+LEAD+MANAGEMENT+SYSTEM;AI+%2F+ML+%2F+AUTOMATION+CORE+ONLINE" />
 
-**An Intelligent Business Enquiry Assistant**
+<br/>
 
-<img src="https://readme-typing-svg.demolab.com?font=Courier+New&weight=700&size=15&duration=2500&pause=900&color=FF6B00&center=true&vCenter=true&width=500&lines=UNDERSTANDING+CUSTOMERS...;DETECTING+INTENT...;GENERATING+SMART+RESPONSES..." />
+# <code>ENQUIRY.AI</code>
 
-![Python](https://img.shields.io/badge/Python-FF6B00?style=for-the-badge&logo=python&logoColor=black)
-![Gemini](https://img.shields.io/badge/Google_Gemini-1A1A1A?style=for-the-badge&logo=googlegemini&logoColor=FF6B00)
-![Status](https://img.shields.io/badge/Status-In_Development-FF6B00?style=for-the-badge)
+### `VERSION 2.0 // INTELLIGENT BUSINESS AUTOMATION`
+
+<pre>
+ ███████╗███╗   ██╗ ██████╗ ██╗   ██╗██╗██████╗ ██╗   ██╗
+ ██╔════╝████╗  ██║██╔═══██╗██║   ██║██║██╔══██╗╚██╗ ██╔╝
+ █████╗  ██╔██╗ ██║██║   ██║██║   ██║██║██████╔╝ ╚████╔╝
+ ██╔══╝  ██║╚██╗██║██║▄▄ ██║██║   ██║██║██╔══██╗  ╚██╔╝
+ ███████╗██║ ╚████║╚██████╔╝╚██████╔╝██║██║  ██║   ██║
+ ╚══════╝╚═╝  ╚═══╝ ╚══▀▀═╝  ╚═════╝ ╚═╝╚═╝  ╚═╝   ╚═╝
+ 
+             [ INTELLIGENT LEAD MANAGEMENT ]
+</pre>
+
+<img src="https://readme-typing-svg.demolab.com?font=Consolas&weight=700&size=14&duration=2200&pause=650&color=FF6B00&center=true&vCenter=true&width=620&lines=CAPTURING+ENQUIRIES...;DECODING+CUSTOMER+INTENT...;SCORING+BUSINESS+OPPORTUNITIES...;GENERATING+INTELLIGENT+RESPONSES...;AUTOMATING+FOLLOW-UP+WORKFLOWS..." />
+
+<br/>
+
+[![Python](https://img.shields.io/badge/PYTHON-FF6B00?style=flat-square&logo=python&logoColor=black)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FASTAPI-111111?style=flat-square&logo=fastapi&logoColor=FF6B00)](https://fastapi.tiangolo.com/)
+[![Streamlit](https://img.shields.io/badge/STREAMLIT-FF6B00?style=flat-square&logo=streamlit&logoColor=black)](https://streamlit.io/)
+[![Gemini](https://img.shields.io/badge/GEMINI_AI-111111?style=flat-square&logo=googlegemini&logoColor=FF6B00)](https://ai.google.dev/)
+[![Scikit Learn](https://img.shields.io/badge/SCIKIT--LEARN-FF6B00?style=flat-square&logo=scikitlearn&logoColor=black)](https://scikit-learn.org/)
+[![SQLite](https://img.shields.io/badge/SQLITE-111111?style=flat-square&logo=sqlite&logoColor=FF6B00)](https://sqlite.org/)
+
+<br/>
+
+[ `SOURCE CODE` ](https://github.com/Yuvaraj471/EnquiryAI-2.0)　 
+[ `DEVELOPER` ](https://github.com/Yuvaraj471)　 
+[ `LINKEDIN` ](https://www.linkedin.com/in/yuvaraj-d-96a105398/)
+
+<br/>
+
+`SYSTEM ID: ENQ-002`　 `BUILD: 2.0`　 `MODE: INTELLIGENT AUTOMATION`
 
 </div>
 
-## // ABOUT THE PROJECT
+---
 
-EnquiryAI is a Python-based AI assistant powered by Google Gemini that understands customer enquiries, detects their intent, and generates contextual business responses.
+<div align="center">
 
-## // FEATURES
+### `01 // THE CONCEPT`
 
-- AI-powered customer response generation.
-- Customer intent detection.
-- Context-aware conversations.
-- Gemini API integration.
-- Prompt engineering.
+**DON'T JUST RECEIVE ENQUIRIES. UNDERSTAND THEM.**
 
-## // TECH STACK
+</div>
 
-- Python
-- Google Gemini API
-- Google Gen AI SDK
-- python-dotenv
+EnquiryAI 2.0 is an AI-powered business enquiry and lead management platform that transforms unstructured customer enquiries into actionable business opportunities.
 
-## // HOW TO RUN
+It combines **Machine Learning, Generative AI, rule-based intelligence, and workflow automation** to help businesses understand customers, qualify leads, generate contextual responses, and manage follow-ups.
+
+Instead of treating every enquiry as just another message, EnquiryAI builds an intelligent processing pipeline:
+
+```text
+RAW ENQUIRY  →  INTELLIGENCE  →  QUALIFICATION  →  ACTION
+```
+
+The goal is simple:
+
+> Turn customer communication into an intelligent, structured, and manageable business workflow.
+
+---
+
+<div align="center">
+
+### `02 // SYSTEM CAPABILITIES`
+
+`11 INTELLIGENCE MODULES // ONE CONNECTED PLATFORM`
+
+</div>
+
+| CORE | SYSTEM MODULE | FUNCTION |
+|:---:|:---|:---|
+| 01 | Intent Engine | Identifies customer enquiry categories |
+| 02 | Information Extractor | Extracts structured customer details using Gemini |
+| 03 | Lead Scoring Engine | Calculates lead scores using business rules |
+| 04 | Response Generator | Creates contextual customer responses |
+| 05 | AI Lead Recommender | Suggests contact priorities and actions |
+| 06 | Lead Attention Center | Highlights leads requiring attention |
+| 07 | Follow-up Intelligence | Analyzes follow-up urgency |
+| 08 | Message Generator | Creates personalized follow-up messages |
+| 09 | Email Approval Center | Enables human review before sending |
+| 10 | Gmail Connector | Sends approved emails through Gmail API |
+| 11 | Automation Core | Runs scheduled tasks and monitors failures |
+
+---
+
+<div align="center">
+
+### `03 // INSIDE THE AI CORE`
+
+`THE TECHNOLOGY BEHIND THE INTELLIGENCE`
+
+</div>
+
+#### A. Intent Classification Engine
+
+<pre>
+[ CUSTOMER TEXT ]
+       |
+       v
+[ TF-IDF VECTORIZATION ]
+       |
+       v
+[ LOGISTIC REGRESSION ]
+       |
+       v
+[ INTENT + CONFIDENCE ]
+</pre>
+
+The Machine Learning engine uses TF-IDF features and Logistic Regression to identify the purpose of incoming enquiries.
+
+**Supported intent classes**
+
+- General Enquiry
+- Meeting Request
+- Partnership
+- Pricing Enquiry
+- Service Request
+- Support Request
+
+#### B. Generative AI Engine
+
+Powered by Google Gemini, the system uses generative AI for:
+
+- Structured customer information extraction.
+- Context-aware response generation.
+- Lead recommendations.
+- Follow-up urgency intelligence.
+- Follow-up email message generation.
+
+#### C. Lead Qualification Engine
+
+The lead scoring module uses predefined business rules.
+
+| Lead score | Classification |
+|:---:|:---|
+| 75–100 | HOT |
+| 50–74 | WARM |
+| 0–49 | COLD |
+
+Scoring factors include customer budget, project timeline, email availability, and identified service requirements.
+
+<sub>Lead scores are rule-based business indicators, not predicted conversion probabilities.</sub>
+
+---
+
+<div align="center">
+
+### `04 // MODEL PERFORMANCE`
+
+`CANDIDATE V3 // EVALUATION REPORT`
+
+</div>
+
+<pre>
++--------------------------------------------------+
+|             INTENT MODEL EVALUATION              |
++--------------------------------------------------+
+|                                                  |
+|   ORIGINAL MODEL             76.67%              |
+|   CANDIDATE V2               85.00%              |
+|   CANDIDATE V3               86.67%              |
+|                                                  |
++--------------------------------------------------+
+|   BEST EVALUATED MODEL: CANDIDATE V3             |
+|   TEST SAMPLES: 60                               |
+|   INTENT CLASSES: 6                              |
++--------------------------------------------------+
+</pre>
+
+| Metric | Candidate V3 |
+|:---|---:|
+| Accuracy | **86.67%** |
+| Precision | 87.94% |
+| Recall | 86.67% |
+| F1-score | 86.75% |
+
+<sub>Evaluation used a 60-sample test split containing 10 examples per class. The dataset consists of synthetic and curated examples refined during development. These results do not guarantee equivalent real-world performance.</sub>
+
+---
+
+<div align="center">
+
+### `05 // SYSTEM BLUEPRINT`
+
+`HOW THE COMPONENTS COMMUNICATE`
+
+</div>
+
+```mermaid
+flowchart TB
+    A["CUSTOMER ENQUIRY"] --> B["FASTAPI"]
+
+    B --> C["ML INTENT ENGINE"]
+    B --> D["GEMINI EXTRACTION"]
+    B --> E["RULE-BASED SCORING"]
+    B --> F["AI RESPONSE GENERATOR"]
+
+    C --> DB[("SQLITE DATABASE")]
+    D --> DB
+    E --> DB
+    F --> DB
+
+    U["STREAMLIT DASHBOARD"] <--> DB
+    U --> G["AI LEAD RECOMMENDATIONS"]
+    U --> H["LEAD ATTENTION CENTER"]
+
+    H --> I["FOLLOW-UP MANAGEMENT"]
+    W["SCHEDULED WORKER"] --> I
+    I --> J["AI EMAIL DRAFT"]
+    J --> K["HUMAN APPROVAL"]
+    K --> L["GMAIL API"]
+    L --> DB
+```
+
+**Architecture detail:** FastAPI processes API-submitted enquiries. The Streamlit dashboard accesses Python application modules and SQLite directly, rather than using FastAPI as an intermediary.
+
+#### Automation execution
+
+```mermaid
+flowchart TD
+    A["WORKER START"] --> B["CHECK AUTOMATION LOCK"]
+    B --> C["FETCH FOLLOW-UPS"]
+    C --> D["CHECK PENDING AND DUE"]
+    D --> E["ANALYZE URGENCY"]
+    E --> F["GENERATE GEMINI MESSAGE"]
+    F --> G{"SUCCESS?"}
+    G -->|No| H["RETRY: 2s / 4s"]
+    H --> I["RECORD FAILURE IF EXHAUSTED"]
+    G -->|Yes| J["CHECK DUPLICATE"]
+    J --> K["SAVE PENDING DRAFT"]
+    K --> L["LOG AND RELEASE LOCK"]
+    I --> L
+```
+
+#### Human-controlled email workflow
+
+```mermaid
+flowchart LR
+    A["AI DRAFT"] --> B["USER REVIEW"]
+    B --> C{"DECISION"}
+    C -->|Reject| D["REJECTED"]
+    C -->|Approve| E["GMAIL API"]
+    E --> F["EMAIL HISTORY"]
+```
+
+`AI GENERATES. HUMAN DECIDES. SYSTEM EXECUTES.`
+
+---
+
+<div align="center">
+
+### `06 // COMMAND CENTER`
+
+`THE DASHBOARD MODULES`
+
+</div>
+
+| DASHBOARD | PURPOSE |
+|:---|:---|
+| Dashboard | Enquiry and lead overview |
+| Customer Enquiries | Browse and manage enquiries |
+| Lead Attention Center | Find leads needing attention |
+| AI Lead Recommendations | View suggested contact actions |
+| Follow-ups | Manage follow-up schedules |
+| Email Approval | Review and approve drafts |
+| Email History | Track email attempts |
+| Automation Control Center | Run and monitor automation |
+| Automation Analytics | Review automation activity |
+| About | Project information |
+
+---
+
+<div align="center">
+
+### `07 // TECHNOLOGY MATRIX`
+
+</div>
+
+| LAYER | TECHNOLOGY |
+|:---|:---|
+| Language | Python |
+| Backend | FastAPI |
+| Dashboard | Streamlit |
+| Machine Learning | Scikit-learn |
+| Feature Extraction | TF-IDF |
+| Classifier | Logistic Regression |
+| Generative AI | Google Gemini |
+| AI SDK | Google Gen AI SDK |
+| Database | SQLite |
+| Email Service | Gmail API |
+| Authentication | Google OAuth 2.0 |
+| Validation | Pydantic |
+| Model Storage | Joblib / Pickle |
+
+---
+
+<div align="center">
+
+### `08 // PROJECT DIRECTORY`
+
+</div>
+
+```text
+EnquiryAI-2.0/
+│
+├── backend/
+│   ├── ai_lead_recommender.py
+│   ├── automation_draft_manager.py
+│   ├── automation_worker.py
+│   ├── email_service.py
+│   ├── followup_intelligence.py
+│   ├── followup_message_generator.py
+│   ├── gmail_auth.py
+│   ├── information_extractor.py
+│   ├── intent_classifier.py
+│   ├── lead_attention.py
+│   ├── lead_scorer.py
+│   ├── main.py
+│   ├── response_generator.py
+│   └── scheduled_worker.py
+│
+├── database/
+│   └── db.py
+│
+├── dataset/
+│   ├── enquiries.csv
+│   └── independent_test.csv
+│
+├── frontend/
+│   └── dashboard.py
+│
+├── models/
+│   ├── intent_model_candidate_v3.pkl
+│   ├── tfidf_vectorizer_candidate_v3.pkl
+│   └── model_comparison_v3.csv
+│
+├── training/
+│   ├── create_dataset.py
+│   ├── train_model.py
+│   ├── train_candidate_model_v2.py
+│   ├── compare_final_models.py
+│   └── cross_validate_model.py
+│
+├── logs/
+├── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+<sub>Selected project files shown for readability. See the repository for the full implementation.</sub>
+
+---
+
+<div align="center">
+
+### `09 // DEPLOYMENT PROTOCOL`
+
+`INITIALIZE ENQUIRY.AI LOCALLY`
+
+</div>
+
+**STEP 01 — Clone the repository**
 
 ```bash
-git clone https://github.com/Yuvaraj471/enquiry-ai.git
-cd enquiry-ai
+git clone https://github.com/Yuvaraj471/EnquiryAI-2.0.git
 
+cd EnquiryAI-2.0
+```
+
+**STEP 02 — Initialize environment**
+
+```powershell
 python -m venv venv
-.\venv\Scripts\Activate.ps1
 
+venv\Scripts\activate
+```
+
+**STEP 03 — Install dependencies**
+
+```bash
 pip install -r requirements.txt
 ```
 
-Create a `.env` file:
+**STEP 04 — Configure Gemini**
+
+Create `.env` in the project root:
 
 ```env
 GENAI_API_KEY=your_gemini_api_key
 ```
 
-Run the application:
+For Gmail functionality, configure a Google Cloud OAuth 2.0 Desktop client, enable the Gmail API, and provide the required local `credentials.json`.
+
+**STEP 05 — Start the API**
 
 ```bash
-python main.py
+uvicorn backend.main:app --reload
 ```
 
-## // DEVELOPMENT STATUS
+API documentation:
 
-- [x] Gemini API Integration
-- [x] AI Response Generation
-- [x] Intent Detection
-- [ ] Customer Information Extraction
-- [ ] Lead Qualification
-- [ ] AI-Powered Dashboard
+`http://127.0.0.1:8000/docs`
 
-## // DEVELOPER
+**STEP 06 — Launch the dashboard**
 
-**Yuvaraj D** | AI & DS Student | AI Enthusiast | Startup Founder
+Open another terminal:
 
-[GitHub](https://github.com/Yuvaraj471) • [LinkedIn](https://www.linkedin.com/in/yuvaraj-d-96a105398/)
+```bash
+streamlit run frontend/dashboard.py
+```
+
+Dashboard:
+
+`http://localhost:8501`
+
+<pre>
+[ BOOT SEQUENCE ]
+
+> LOADING PYTHON ENVIRONMENT       [OK]
+> LOADING MACHINE LEARNING MODEL   [OK]
+> CONNECTING TO GEMINI             [CONFIG REQUIRED]
+> INITIALIZING DATABASE            [OK]
+> STARTING API                     [READY]
+> LAUNCHING DASHBOARD              [READY]
+
+> ENQUIRY.AI INITIALIZATION COMPLETE
+</pre>
+
+<sub>The boot sequence is a visual representation of the setup workflow, not a live application status monitor.</sub>
+
+---
 
 <div align="center">
 
-`YUVARAJ.EXE // QUEST IN PROGRESS`
+### `10 // SECURITY PROTOCOL`
 
-**BUILD. AUTOMATE. INNOVATE.**
+</div>
+
+- API keys are stored in environment variables.
+- Gmail authentication uses OAuth 2.0.
+- Credentials and tokens must remain local.
+- API input is validated.
+- AI generation failures are handled.
+- Follow-up generation uses bounded retries.
+- Duplicate drafts are prevented.
+- Email sending requires human approval.
+
+**Never commit `.env`, `credentials.json`, or `token.json` to the repository.**
+
+---
+
+<div align="center">
+
+### `11 // DEVELOPMENT ROADMAP`
+
+</div>
+
+| DEVELOPMENT AREA | STATUS |
+|:---|:---:|
+| Gemini integration | COMPLETE |
+| ML intent classification | COMPLETE |
+| Customer information extraction | COMPLETE |
+| Rule-based lead qualification | COMPLETE |
+| AI response generation | COMPLETE |
+| FastAPI backend | COMPLETE |
+| Streamlit dashboard | COMPLETE |
+| AI lead recommendations | COMPLETE |
+| Follow-up intelligence | COMPLETE |
+| Gmail integration | COMPLETE |
+| Human email approval | COMPLETE |
+| Scheduled automation | COMPLETE |
+| Automation failure monitoring | COMPLETE |
+| Larger real-world dataset | PLANNED |
+| Model calibration improvements | PLANNED |
+| Multi-user access control | PLANNED |
+| Cloud deployment | PLANNED |
+
+---
+
+<div align="center">
+
+### `12 // THE DEVELOPER BEHIND THE SYSTEM`
+
+<img src="https://img.shields.io/badge/DEVELOPER-YUVARAJ_D-FF6B00?style=for-the-badge&logo=github&logoColor=black" />
+
+**YUVARAJ D**
+
+`AI & DS STUDENT` • `AI ENTHUSIAST` • `STARTUP FOUNDER`
+
+Building intelligent systems that connect artificial intelligence with real-world business automation.
+
+[![GitHub](https://img.shields.io/badge/GITHUB-Yuvaraj471-111111?style=for-the-badge&logo=github&logoColor=FF6B00)](https://github.com/Yuvaraj471)
+
+[![LinkedIn](https://img.shields.io/badge/LINKEDIN-CONNECT-FF6B00?style=for-the-badge&logo=linkedin&logoColor=black)](https://www.linkedin.com/in/yuvaraj-d-96a105398/)
+
+<br/>
+
+---
+
+<pre>
+╔══════════════════════════════════════════════════════╗
+║                                                      ║
+║   ENQUIRY.AI 2.0                                     ║
+║                                                      ║
+║   INTELLIGENCE IS NOT JUST ABOUT ANSWERS.            ║
+║   IT IS ABOUT WHAT HAPPENS NEXT.                     ║
+║                                                      ║
+║   [ SYSTEM STATUS: ONLINE ]                          ║
+║   [ END OF TRANSMISSION ]                            ║
+║                                                      ║
+╚══════════════════════════════════════════════════════╝
+</pre>
+
+### `BUILD. AUTOMATE. INNOVATE.`
+
+**YUVARAJ.EXE // QUEST IN PROGRESS**
 
 </div>
