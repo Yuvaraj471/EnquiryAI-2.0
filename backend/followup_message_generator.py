@@ -1,3 +1,4 @@
+
 import os
 import json
 
@@ -6,15 +7,38 @@ from google import genai
 
 load_dotenv()
 
-api_key = os.getenv("GENAI_API_KEY")
 
-if not api_key:
-    raise ValueError("GENAI_API_KEY is missing from the .env file")
+def get_api_key():
+    # First check environment variables
+    api_key = os.getenv("GENAI_API_KEY")
 
-client = genai.Client(api_key=api_key)
+    if api_key:
+        return api_key
+
+    # Then check Streamlit Cloud secrets
+    try:
+        import streamlit as st
+        api_key = st.secrets.get("GENAI_API_KEY")
+
+        if api_key:
+            return api_key
+
+    except Exception:
+        pass
+
+    return None
 
 
 def generate_followup_message(customer, intelligence):
+
+    api_key = get_api_key()
+
+    if not api_key:
+        raise ValueError(
+            "GENAI_API_KEY is missing. Configure it in Streamlit Cloud Secrets."
+        )
+
+    client = genai.Client(api_key=api_key)
 
     prompt = f"""
 You are a professional business communication assistant.
@@ -28,7 +52,6 @@ FOLLOW-UP INTELLIGENCE:
 {json.dumps(intelligence, indent=2, default=str)}
 
 INSTRUCTIONS:
-
 1. Address the customer by name if available.
 2. Refer specifically to their original enquiry.
 3. Mention the requested service if available.
