@@ -1,44 +1,40 @@
  <div align="center">
 
-<img src="https://readme-typing-svg.demolab.com?font=Courier+New&weight=900&size=12&duration=1800&pause=500&color=FF6B00&center=true&vCenter=true&width=650&lines=YUVARAJ471+PRESENTS...;INITIALIZING+ENQUIRY.AI+2.0;INTELLIGENT+LEAD+MANAGEMENT+SYSTEM;AI+%2F+ML+%2F+AUTOMATION+CORE+ONLINE" />
+<img src="https://readme-typing-svg.demolab.com?font=Courier+New&weight=900&size=14&duration=1800&pause=500&color=FF6B00&center=true&vCenter=true&width=700&lines=YUVARAJ471+PRESENTS...;INITIALIZING+ENQUIRY.AI+2.0;INTELLIGENT+LEAD+MANAGEMENT;AI+%2F+ML+%2F+AUTOMATION+CORE+ONLINE" />
 
-<br/>
-
-# <code>ENQUIRY.AI</code>
+# `ENQUIRY.AI`
 
 ### `VERSION 2.0 // INTELLIGENT BUSINESS AUTOMATION`
 
-<pre>
- ███████╗███╗   ██╗ ██████╗ ██╗   ██╗██╗██████╗ ██╗   ██╗
- ██╔════╝████╗  ██║██╔═══██╗██║   ██║██║██╔══██╗╚██╗ ██╔╝
- █████╗  ██╔██╗ ██║██║   ██║██║   ██║██║██████╔╝ ╚████╔╝
- ██╔══╝  ██║╚██╗██║██║▄▄ ██║██║   ██║██║██╔══██╗  ╚██╔╝
- ███████╗██║ ╚████║╚██████╔╝╚██████╔╝██║██║  ██║   ██║
- ╚══════╝╚═╝  ╚═══╝ ╚══▀▀═╝  ╚═════╝ ╚═╝╚═╝  ╚═╝   ╚═╝
- 
-             [ INTELLIGENT LEAD MANAGEMENT ]
-</pre>
+```text
+███████╗███╗   ██╗ ██████╗ ██╗   ██╗██╗██████╗ ██╗   ██╗
+██╔════╝████╗  ██║██╔═══██╗██║   ██║██║██╔══██╗╚██╗ ██╔╝
+█████╗  ██╔██╗ ██║██║   ██║██║   ██║██║██████╔╝ ╚████╔╝
+██╔══╝  ██║╚██╗██║██║▄▄ ██║██║   ██║██║██╔══██╗  ╚██╔╝
+███████╗██║ ╚████║╚██████╔╝╚██████╔╝██║██║  ██║   ██║
+╚══════╝╚═╝  ╚═══╝ ╚══▀▀═╝  ╚═════╝ ╚═╝╚═╝  ╚═╝   ╚═╝
 
-<img src="https://readme-typing-svg.demolab.com?font=Consolas&weight=700&size=14&duration=2200&pause=650&color=FF6B00&center=true&vCenter=true&width=620&lines=CAPTURING+ENQUIRIES...;DECODING+CUSTOMER+INTENT...;SCORING+BUSINESS+OPPORTUNITIES...;GENERATING+INTELLIGENT+RESPONSES...;AUTOMATING+FOLLOW-UP+WORKFLOWS..." />
+           [ INTELLIGENT LEAD MANAGEMENT ]
+```
 
-<br/>
-
-[![Python](https://img.shields.io/badge/PYTHON-FF6B00?style=flat-square&logo=python&logoColor=black)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FASTAPI-111111?style=flat-square&logo=fastapi&logoColor=FF6B00)](https://fastapi.tiangolo.com/)
-[![Streamlit](https://img.shields.io/badge/STREAMLIT-FF6B00?style=flat-square&logo=streamlit&logoColor=black)](https://streamlit.io/)
-[![Gemini](https://img.shields.io/badge/GEMINI_AI-111111?style=flat-square&logo=googlegemini&logoColor=FF6B00)](https://ai.google.dev/)
-[![Scikit Learn](https://img.shields.io/badge/SCIKIT--LEARN-FF6B00?style=flat-square&logo=scikitlearn&logoColor=black)](https://scikit-learn.org/)
-[![SQLite](https://img.shields.io/badge/SQLITE-111111?style=flat-square&logo=sqlite&logoColor=FF6B00)](https://sqlite.org/)
+<img src="https://readme-typing-svg.demolab.com?font=Consolas&weight=700&size=14&duration=2200&pause=650&color=FF6B00&center=true&vCenter=true&width=680&lines=CAPTURING+ENQUIRIES...;DECODING+CUSTOMER+INTENT...;SCORING+BUSINESS+OPPORTUNITIES...;GENERATING+INTELLIGENT+RESPONSES...;AUTOMATING+FOLLOW-UP+WORKFLOWS..." />
 
 <br/>
 
-[ `SOURCE CODE` ](https://github.com/Yuvaraj471/EnquiryAI-2.0)　 
-[ `DEVELOPER` ](https://github.com/Yuvaraj471)　 
-[ `LINKEDIN` ](https://www.linkedin.com/in/yuvaraj-d-96a105398/)
+[![Live Demo](https://img.shields.io/badge/LIVE_DEMO-FF6B00?style=for-the-badge&logo=streamlit&logoColor=black)](https://enquiryai-20-cn7akce8dedunxvmsgwj4a.streamlit.app/)
+[![Source Code](https://img.shields.io/badge/SOURCE_CODE-111111?style=for-the-badge&logo=github&logoColor=FF6B00)](https://github.com/Yuvaraj471/EnquiryAI-2.0)
+[![Developer](https://img.shields.io/badge/DEVELOPER-FF6B00?style=for-the-badge&logo=github&logoColor=black)](https://github.com/Yuvaraj471)
 
 <br/>
 
-`SYSTEM ID: ENQ-002`　 `BUILD: 2.0`　 `MODE: INTELLIGENT AUTOMATION`
+![Python](https://img.shields.io/badge/PYTHON-FF6B00?style=flat-square&logo=python&logoColor=black)
+![FastAPI](https://img.shields.io/badge/FASTAPI-111111?style=flat-square&logo=fastapi&logoColor=FF6B00)
+![Streamlit](https://img.shields.io/badge/STREAMLIT-FF6B00?style=flat-square&logo=streamlit&logoColor=black)
+![Gemini](https://img.shields.io/badge/GEMINI_AI-111111?style=flat-square&logo=googlegemini&logoColor=FF6B00)
+![Scikit Learn](https://img.shields.io/badge/SCIKIT--LEARN-FF6B00?style=flat-square&logo=scikitlearn&logoColor=black)
+![SQLite](https://img.shields.io/badge/SQLITE-111111?style=flat-square&logo=sqlite&logoColor=FF6B00)
+
+`SYSTEM ID: ENQ-002` &nbsp; `BUILD: 2.0` &nbsp; `MODE: INTELLIGENT AUTOMATION`
 
 </div>
 
@@ -52,17 +48,15 @@
 
 </div>
 
-EnquiryAI 2.0 is an AI-powered business enquiry and lead management platform that transforms unstructured customer enquiries into actionable business opportunities.
+EnquiryAI 2.0 is an AI-powered business enquiry and lead management platform that transforms unstructured customer enquiries into structured business opportunities.
 
-It combines **Machine Learning, Generative AI, rule-based intelligence, and workflow automation** to help businesses understand customers, qualify leads, generate contextual responses, and manage follow-ups.
+It combines **Machine Learning, Generative AI, rule-based intelligence, and workflow automation** to help businesses understand customer intent, extract relevant information, qualify leads, generate contextual responses, and manage follow-ups.
 
-Instead of treating every enquiry as just another message, EnquiryAI builds an intelligent processing pipeline:
+Instead of treating every enquiry as just another message, EnquiryAI creates an intelligent processing pipeline:
 
 ```text
 RAW ENQUIRY  →  INTELLIGENCE  →  QUALIFICATION  →  ACTION
 ```
-
-The goal is simple:
 
 > Turn customer communication into an intelligent, structured, and manageable business workflow.
 
@@ -102,7 +96,7 @@ The goal is simple:
 
 #### A. Intent Classification Engine
 
-<pre>
+```text
 [ CUSTOMER TEXT ]
        |
        v
@@ -113,7 +107,7 @@ The goal is simple:
        |
        v
 [ INTENT + CONFIDENCE ]
-</pre>
+```
 
 The Machine Learning engine uses TF-IDF features and Logistic Regression to identify the purpose of incoming enquiries.
 
@@ -140,7 +134,7 @@ Powered by Google Gemini, the system uses generative AI for:
 
 The lead scoring module uses predefined business rules.
 
-| Lead score | Classification |
+| Lead Score | Classification |
 |:---:|:---|
 | 75–100 | HOT |
 | 50–74 | WARM |
@@ -160,7 +154,7 @@ Scoring factors include customer budget, project timeline, email availability, a
 
 </div>
 
-<pre>
+```text
 +--------------------------------------------------+
 |             INTENT MODEL EVALUATION              |
 +--------------------------------------------------+
@@ -174,7 +168,7 @@ Scoring factors include customer budget, project timeline, email availability, a
 |   TEST SAMPLES: 60                               |
 |   INTENT CLASSES: 6                              |
 +--------------------------------------------------+
-</pre>
+```
 
 | Metric | Candidate V3 |
 |:---|---:|
@@ -194,6 +188,8 @@ Scoring factors include customer budget, project timeline, email availability, a
 `HOW THE COMPONENTS COMMUNICATE`
 
 </div>
+
+#### Main system architecture
 
 ```mermaid
 flowchart TB
@@ -252,7 +248,11 @@ flowchart LR
     E --> F["EMAIL HISTORY"]
 ```
 
+<div align="center">
+
 `AI GENERATES. HUMAN DECIDES. SYSTEM EXECUTES.`
+
+</div>
 
 ---
 
@@ -356,7 +356,7 @@ EnquiryAI-2.0/
 └── README.md
 ```
 
-<sub>Selected project files shown for readability. See the repository for the full implementation.</sub>
+<sub>Selected project files shown for readability. See the repository for the complete implementation.</sub>
 
 ---
 
@@ -372,7 +372,6 @@ EnquiryAI-2.0/
 
 ```bash
 git clone https://github.com/Yuvaraj471/EnquiryAI-2.0.git
-
 cd EnquiryAI-2.0
 ```
 
@@ -380,7 +379,6 @@ cd EnquiryAI-2.0
 
 ```powershell
 python -m venv venv
-
 venv\Scripts\activate
 ```
 
@@ -392,7 +390,7 @@ pip install -r requirements.txt
 
 **STEP 04 — Configure Gemini**
 
-Create `.env` in the project root:
+Create a `.env` file in the project root:
 
 ```env
 GENAI_API_KEY=your_gemini_api_key
@@ -403,7 +401,7 @@ For Gmail functionality, configure a Google Cloud OAuth 2.0 Desktop client, enab
 **STEP 05 — Start the API**
 
 ```bash
-uvicorn backend.main:app --reload
+python -m uvicorn backend.main:app --reload
 ```
 
 API documentation:
@@ -415,14 +413,16 @@ API documentation:
 Open another terminal:
 
 ```bash
-streamlit run frontend/dashboard.py
+python -m streamlit run frontend/dashboard.py
 ```
 
 Dashboard:
 
 `http://localhost:8501`
 
-<pre>
+#### Boot sequence
+
+```text
 [ BOOT SEQUENCE ]
 
 > LOADING PYTHON ENVIRONMENT       [OK]
@@ -433,9 +433,9 @@ Dashboard:
 > LAUNCHING DASHBOARD              [READY]
 
 > ENQUIRY.AI INITIALIZATION COMPLETE
-</pre>
+```
 
-<sub>The boot sequence is a visual representation of the setup workflow, not a live application status monitor.</sub>
+<sub>The boot sequence is a visual representation of the setup workflow, not a live application status monitor. Gemini and Gmail functionality require their respective credentials and configuration.</sub>
 
 ---
 
@@ -472,17 +472,20 @@ Dashboard:
 | Rule-based lead qualification | COMPLETE |
 | AI response generation | COMPLETE |
 | FastAPI backend | COMPLETE |
-| Streamlit dashboard | COMPLETE |
-| AI lead recommendations | COMPLETE |
-| Follow-up intelligence | COMPLETE |
-| Gmail integration | COMPLETE |
-| Human email approval | COMPLETE |
-| Scheduled automation | COMPLETE |
-| Automation failure monitoring | COMPLETE |
+| Streamlit dashboard | DEPLOYED |
+| AI lead recommendations | IMPLEMENTED |
+| Follow-up intelligence | IMPLEMENTED |
+| Gmail integration | IMPLEMENTED |
+| Human email approval | IMPLEMENTED |
+| Scheduled automation | IMPLEMENTED |
+| Automation failure monitoring | IMPLEMENTED |
 | Larger real-world dataset | PLANNED |
 | Model calibration improvements | PLANNED |
 | Multi-user access control | PLANNED |
-| Cloud deployment | PLANNED |
+| Shared persistent cloud database | PLANNED |
+| Public cloud API deployment | PLANNED |
+
+<sub>Feature implementation does not necessarily imply production validation or continuous cloud availability. Local and cloud environments currently use separate database instances.</sub>
 
 ---
 
@@ -492,11 +495,13 @@ Dashboard:
 
 <img src="https://img.shields.io/badge/DEVELOPER-YUVARAJ_D-FF6B00?style=for-the-badge&logo=github&logoColor=black" />
 
-**YUVARAJ D**
+# YUVARAJ D
 
 `AI & DS STUDENT` • `AI ENTHUSIAST` • `STARTUP FOUNDER`
 
 Building intelligent systems that connect artificial intelligence with real-world business automation.
+
+<br/>
 
 [![GitHub](https://img.shields.io/badge/GITHUB-Yuvaraj471-111111?style=for-the-badge&logo=github&logoColor=FF6B00)](https://github.com/Yuvaraj471)
 
@@ -504,9 +509,7 @@ Building intelligent systems that connect artificial intelligence with real-worl
 
 <br/>
 
----
-
-<pre>
+```text
 ╔══════════════════════════════════════════════════════╗
 ║                                                      ║
 ║   ENQUIRY.AI 2.0                                     ║
@@ -518,7 +521,7 @@ Building intelligent systems that connect artificial intelligence with real-worl
 ║   [ END OF TRANSMISSION ]                            ║
 ║                                                      ║
 ╚══════════════════════════════════════════════════════╝
-</pre>
+```
 
 ### `BUILD. AUTOMATE. INNOVATE.`
 
