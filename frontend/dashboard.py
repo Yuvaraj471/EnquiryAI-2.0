@@ -24,6 +24,7 @@ from pathlib import Path
 from datetime import date, datetime, timedelta
 
 from database.db import (
+    initialize_all_tables,
     get_all_enquiries,
     update_lead_status,
     schedule_follow_up,
@@ -58,6 +59,15 @@ from backend.lead_attention import (
 from backend.ai_lead_recommender import (
     generate_ai_lead_recommendation
 )
+
+
+# --------------------------------------------------
+# DATABASE INITIALIZATION
+# --------------------------------------------------
+
+# Ensure all required SQLite tables exist before any dashboard page
+# attempts to read or write database records.
+initialize_all_tables()
 
 
 # --------------------------------------------------

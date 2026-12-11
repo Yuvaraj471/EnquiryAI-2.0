@@ -1,13 +1,25 @@
+
 import sqlite3
 import json
 from datetime import datetime, date
+from pathlib import Path
 
-DB_PATH = "database/enquiryai.db"
+
+# ================================================
+# DATABASE CONFIGURATION
+# ================================================
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DATABASE_DIR = PROJECT_ROOT / "database"
+
+DATABASE_DIR.mkdir(parents=True, exist_ok=True)
+
+DB_PATH = str(DATABASE_DIR / "enquiryai.db")
 
 
-# --------------------------------
+# ================================================
 # DATABASE CONNECTION
-# --------------------------------
+# ================================================
 
 def get_connection():
 
@@ -17,89 +29,93 @@ def get_connection():
     return connection
 
 
-# --------------------------------
+# ================================================
 # INITIALIZE DATABASE
-# --------------------------------
+# ================================================
 
 def initialize_db():
 
     connection = get_connection()
-    cursor = connection.cursor()
 
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS enquiries (
-
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-
-            customer_name TEXT,
-            email TEXT,
-            company TEXT,
-
-            enquiry TEXT,
-            intent TEXT,
-            confidence REAL,
-
-            required_service TEXT,
-            budget TEXT,
-            timeline TEXT,
-
-            customer_data TEXT,
-
-            lead_score INTEGER,
-            priority TEXT,
-
-            ai_response TEXT,
-
-            status TEXT DEFAULT 'New',
-
-            created_at TEXT
-        )
-    """)
-
-    cursor.execute("PRAGMA table_info(enquiries)")
-
-    columns = [
-        column["name"]
-        for column in cursor.fetchall()
-    ]
-
-    if "status" not in columns:
+    try:
+        cursor = connection.cursor()
 
         cursor.execute("""
-            ALTER TABLE enquiries
-            ADD COLUMN status TEXT DEFAULT 'New'
+            CREATE TABLE IF NOT EXISTS enquiries (
+
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                customer_name TEXT,
+                email TEXT,
+                company TEXT,
+
+                enquiry TEXT,
+                intent TEXT,
+                confidence REAL,
+
+                required_service TEXT,
+                budget TEXT,
+                timeline TEXT,
+
+                customer_data TEXT,
+
+                lead_score INTEGER,
+                priority TEXT,
+
+                ai_response TEXT,
+
+                status TEXT DEFAULT 'New',
+
+                created_at TEXT
+            )
         """)
 
-    if "follow_up_date" not in columns:
+        cursor.execute("PRAGMA table_info(enquiries)")
 
-        cursor.execute("""
-            ALTER TABLE enquiries
-            ADD COLUMN follow_up_date TEXT
-        """)
+        columns = [
+            column["name"]
+            for column in cursor.fetchall()
+        ]
 
-    if "follow_up_note" not in columns:
+        if "status" not in columns:
 
-        cursor.execute("""
-            ALTER TABLE enquiries
-            ADD COLUMN follow_up_note TEXT
-        """)
+            cursor.execute("""
+                ALTER TABLE enquiries
+                ADD COLUMN status TEXT DEFAULT 'New'
+            """)
 
-    if "follow_up_status" not in columns:
+        if "follow_up_date" not in columns:
 
-        cursor.execute("""
-            ALTER TABLE enquiries
-            ADD COLUMN follow_up_status TEXT DEFAULT 'Pending'
-        """)
+            cursor.execute("""
+                ALTER TABLE enquiries
+                ADD COLUMN follow_up_date TEXT
+            """)
 
-    connection.commit()
-    connection.close()
+        if "follow_up_note" not in columns:
 
-    print("Database initialized successfully!")
+            cursor.execute("""
+                ALTER TABLE enquiries
+                ADD COLUMN follow_up_note TEXT
+            """)
+
+        if "follow_up_status" not in columns:
+
+            cursor.execute("""
+                ALTER TABLE enquiries
+                ADD COLUMN follow_up_status TEXT DEFAULT 'Pending'
+            """)
+
+        connection.commit()
+
+        print("Database initialized successfully!")
+
+    finally:
+        connection.close()
 
 
-# --------------------------------
+# ================================================
 # SAVE ENQUIRY
-# --------------------------------
+# ================================================
 
 def save_enquiry(
     enquiry,
@@ -111,94 +127,96 @@ def save_enquiry(
 ):
 
     connection = get_connection()
-    cursor = connection.cursor()
 
-    cursor.execute("""
-        INSERT INTO enquiries (
+    try:
+        cursor = connection.cursor()
 
-            customer_name,
-            email,
-            company,
+        cursor.execute("""
+            INSERT INTO enquiries (
+
+                customer_name,
+                email,
+                company,
+
+                enquiry,
+                intent,
+                confidence,
+
+                required_service,
+                budget,
+                timeline,
+
+                customer_data,
+
+                lead_score,
+                priority,
+
+                ai_response,
+                created_at
+
+            )
+
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+
+        """, (
+
+            customer_data.get("customer_name"),
+            customer_data.get("email"),
+            customer_data.get("company"),
 
             enquiry,
             intent,
             confidence,
 
-            required_service,
-            budget,
-            timeline,
+            customer_data.get("required_service"),
+            customer_data.get("budget"),
+            customer_data.get("timeline"),
 
-            customer_data,
+            json.dumps(customer_data),
 
-            lead_score,
-            priority,
+            lead_result.get("lead_score"),
+            lead_result.get("priority"),
 
             ai_response,
-            created_at
 
-        )
+            datetime.now().isoformat(timespec="seconds")
 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ))
 
-    """, (
+        connection.commit()
 
-        customer_data.get("customer_name"),
-        customer_data.get("email"),
-        customer_data.get("company"),
+        return cursor.lastrowid
 
-        enquiry,
-        intent,
-        confidence,
-
-        customer_data.get("required_service"),
-        customer_data.get("budget"),
-        customer_data.get("timeline"),
-
-        json.dumps(customer_data),
-
-        lead_result.get("lead_score"),
-        lead_result.get("priority"),
-
-        ai_response,
-
-        datetime.now().isoformat(timespec="seconds")
-
-    ))
-
-    connection.commit()
-
-    enquiry_id = cursor.lastrowid
-
-    connection.close()
-
-    return enquiry_id
+    finally:
+        connection.close()
 
 
-# --------------------------------
+# ================================================
 # GET ALL ENQUIRIES
-# --------------------------------
+# ================================================
 
 def get_all_enquiries():
 
     connection = get_connection()
-    cursor = connection.cursor()
 
-    cursor.execute("""
-        SELECT *
-        FROM enquiries
-        ORDER BY id DESC
-    """)
+    try:
+        cursor = connection.cursor()
 
-    records = cursor.fetchall()
+        cursor.execute("""
+            SELECT *
+            FROM enquiries
+            ORDER BY id DESC
+        """)
 
-    connection.close()
+        return cursor.fetchall()
 
-    return records
+    finally:
+        connection.close()
 
 
-# --------------------------------
+# ================================================
 # UPDATE LEAD STATUS
-# --------------------------------
+# ================================================
 
 def update_lead_status(enquiry_id, new_status):
 
@@ -211,29 +229,32 @@ def update_lead_status(enquiry_id, new_status):
     ]
 
     if new_status not in allowed_statuses:
-
         raise ValueError("Invalid lead status")
 
     connection = get_connection()
-    cursor = connection.cursor()
 
-    cursor.execute("""
-        UPDATE enquiries
-        SET status = ?
-        WHERE id = ?
-    """, (new_status, enquiry_id))
+    try:
+        cursor = connection.cursor()
 
-    updated = cursor.rowcount
+        cursor.execute("""
+            UPDATE enquiries
+            SET status = ?
+            WHERE id = ?
+        """, (new_status, enquiry_id))
 
-    connection.commit()
-    connection.close()
+        updated = cursor.rowcount
 
-    return updated > 0
+        connection.commit()
+
+        return updated > 0
+
+    finally:
+        connection.close()
 
 
-# --------------------------------
+# ================================================
 # SCHEDULE FOLLOW-UP
-# --------------------------------
+# ================================================
 
 def schedule_follow_up(
     enquiry_id,
@@ -242,45 +263,47 @@ def schedule_follow_up(
 ):
 
     try:
-
         datetime.strptime(follow_up_date, "%Y-%m-%d")
 
     except ValueError:
-
         raise ValueError(
             "Date must be in YYYY-MM-DD format"
         )
 
     connection = get_connection()
-    cursor = connection.cursor()
 
-    cursor.execute("""
-        UPDATE enquiries
+    try:
+        cursor = connection.cursor()
 
-        SET
-            follow_up_date = ?,
-            follow_up_note = ?,
-            follow_up_status = 'Pending'
+        cursor.execute("""
+            UPDATE enquiries
 
-        WHERE id = ?
+            SET
+                follow_up_date = ?,
+                follow_up_note = ?,
+                follow_up_status = 'Pending'
 
-    """, (
-        follow_up_date,
-        follow_up_note,
-        enquiry_id
-    ))
+            WHERE id = ?
 
-    updated = cursor.rowcount
+        """, (
+            follow_up_date,
+            follow_up_note,
+            enquiry_id
+        ))
 
-    connection.commit()
-    connection.close()
+        updated = cursor.rowcount
 
-    return updated > 0
+        connection.commit()
+
+        return updated > 0
+
+    finally:
+        connection.close()
 
 
-# --------------------------------
+# ================================================
 # UPDATE FOLLOW-UP STATUS
-# --------------------------------
+# ================================================
 
 def update_follow_up_status(
     enquiry_id,
@@ -293,96 +316,99 @@ def update_follow_up_status(
     ]
 
     if new_status not in allowed_statuses:
-
-        raise ValueError(
-            "Invalid follow-up status"
-        )
+        raise ValueError("Invalid follow-up status")
 
     connection = get_connection()
-    cursor = connection.cursor()
 
-    cursor.execute("""
-        UPDATE enquiries
+    try:
+        cursor = connection.cursor()
 
-        SET follow_up_status = ?
+        cursor.execute("""
+            UPDATE enquiries
 
-        WHERE id = ?
+            SET follow_up_status = ?
 
-    """, (
-        new_status,
-        enquiry_id
-    ))
+            WHERE id = ?
 
-    updated = cursor.rowcount
+        """, (
+            new_status,
+            enquiry_id
+        ))
 
-    connection.commit()
-    connection.close()
+        updated = cursor.rowcount
 
-    return updated > 0
+        connection.commit()
+
+        return updated > 0
+
+    finally:
+        connection.close()
 
 
-# --------------------------------
+# ================================================
 # GET ALL FOLLOW-UPS
-# --------------------------------
+# ================================================
 
 def get_all_follow_ups():
 
     connection = get_connection()
-    cursor = connection.cursor()
 
-    cursor.execute("""
-        SELECT
-            id,
-            customer_name,
-            email,
-            company,
-            follow_up_date,
-            follow_up_note,
-            follow_up_status,
-            status,
-            priority
+    try:
+        cursor = connection.cursor()
 
-        FROM enquiries
+        cursor.execute("""
+            SELECT
+                id,
+                customer_name,
+                email,
+                company,
+                follow_up_date,
+                follow_up_note,
+                follow_up_status,
+                status,
+                priority
 
-        WHERE follow_up_date IS NOT NULL
+            FROM enquiries
 
-        ORDER BY follow_up_date ASC
-    """)
+            WHERE follow_up_date IS NOT NULL
 
-    records = cursor.fetchall()
+            ORDER BY follow_up_date ASC
+        """)
 
-    connection.close()
+        return cursor.fetchall()
 
-    return records
+    finally:
+        connection.close()
 
 
-# --------------------------------
+# ================================================
 # GET OVERDUE FOLLOW-UPS
-# --------------------------------
+# ================================================
 
 def get_overdue_follow_ups():
 
     today = date.today().isoformat()
 
     connection = get_connection()
-    cursor = connection.cursor()
 
-    cursor.execute("""
-        SELECT *
-        FROM enquiries
+    try:
+        cursor = connection.cursor()
 
-        WHERE follow_up_date < ?
-        AND follow_up_status = 'Pending'
+        cursor.execute("""
+            SELECT *
+            FROM enquiries
 
-        ORDER BY follow_up_date ASC
+            WHERE follow_up_date < ?
+            AND follow_up_status = 'Pending'
 
-    """, (today,))
+            ORDER BY follow_up_date ASC
 
-    records = cursor.fetchall()
+        """, (today,))
 
-    connection.close()
+        return cursor.fetchall()
 
-    return records
+    finally:
+        connection.close()
 
 
 # ================================================
@@ -396,36 +422,40 @@ def get_overdue_follow_ups():
 def initialize_email_logs():
 
     connection = get_connection()
-    cursor = connection.cursor()
 
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS email_logs (
+    try:
+        cursor = connection.cursor()
 
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS email_logs (
 
-            enquiry_id INTEGER,
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
 
-            recipient TEXT NOT NULL,
+                enquiry_id INTEGER,
 
-            subject TEXT NOT NULL,
+                recipient TEXT NOT NULL,
 
-            body TEXT NOT NULL,
+                subject TEXT NOT NULL,
 
-            message_id TEXT,
+                body TEXT NOT NULL,
 
-            status TEXT NOT NULL,
+                message_id TEXT,
 
-            sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                status TEXT NOT NULL,
 
-            FOREIGN KEY (enquiry_id)
-            REFERENCES enquiries(id)
-        )
-    """)
+                sent_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
-    connection.commit()
-    connection.close()
+                FOREIGN KEY (enquiry_id)
+                REFERENCES enquiries(id)
+            )
+        """)
 
-    print("Email history table initialized successfully!")
+        connection.commit()
+
+        print("Email history table initialized successfully!")
+
+    finally:
+        connection.close()
 
 
 # --------------------------------
@@ -442,38 +472,39 @@ def save_email_log(
 ):
 
     connection = get_connection()
-    cursor = connection.cursor()
 
-    cursor.execute("""
-        INSERT INTO email_logs (
+    try:
+        cursor = connection.cursor()
 
+        cursor.execute("""
+            INSERT INTO email_logs (
+
+                enquiry_id,
+                recipient,
+                subject,
+                body,
+                message_id,
+                status
+
+            )
+
+            VALUES (?, ?, ?, ?, ?, ?)
+
+        """, (
             enquiry_id,
             recipient,
             subject,
             body,
             message_id,
             status
+        ))
 
-        )
+        connection.commit()
 
-        VALUES (?, ?, ?, ?, ?, ?)
+        return cursor.lastrowid
 
-    """, (
-        enquiry_id,
-        recipient,
-        subject,
-        body,
-        message_id,
-        status
-    ))
-
-    connection.commit()
-
-    email_id = cursor.lastrowid
-
-    connection.close()
-
-    return email_id
+    finally:
+        connection.close()
 
 
 # --------------------------------
@@ -483,26 +514,27 @@ def save_email_log(
 def get_all_email_logs():
 
     connection = get_connection()
-    cursor = connection.cursor()
 
-    cursor.execute("""
-        SELECT
-            email_logs.*,
-            enquiries.customer_name
+    try:
+        cursor = connection.cursor()
 
-        FROM email_logs
+        cursor.execute("""
+            SELECT
+                email_logs.*,
+                enquiries.customer_name
 
-        LEFT JOIN enquiries
-        ON email_logs.enquiry_id = enquiries.id
+            FROM email_logs
 
-        ORDER BY email_logs.sent_at DESC
-    """)
+            LEFT JOIN enquiries
+            ON email_logs.enquiry_id = enquiries.id
 
-    records = cursor.fetchall()
+            ORDER BY email_logs.sent_at DESC
+        """)
 
-    connection.close()
+        return cursor.fetchall()
 
-    return records
+    finally:
+        connection.close()
 
 
 # --------------------------------
@@ -512,48 +544,79 @@ def get_all_email_logs():
 def get_emails_by_enquiry(enquiry_id):
 
     connection = get_connection()
-    cursor = connection.cursor()
 
-    cursor.execute("""
-        SELECT *
-        FROM email_logs
+    try:
+        cursor = connection.cursor()
 
-        WHERE enquiry_id = ?
+        cursor.execute("""
+            SELECT *
+            FROM email_logs
 
-        ORDER BY sent_at DESC
-    """, (enquiry_id,))
+            WHERE enquiry_id = ?
 
-    records = cursor.fetchall()
+            ORDER BY sent_at DESC
+        """, (enquiry_id,))
 
-    connection.close()
+        return cursor.fetchall()
 
-    return records
+    finally:
+        connection.close()
+
+
+# ================================================
+# AUTOMATION FAILURE MANAGEMENT
+# ================================================
+
+# --------------------------------
+# INITIALIZE AUTOMATION FAILURES
+# --------------------------------
 
 def initialize_automation_failures():
-    conn = get_connection()
-    cursor = conn.cursor()
 
-    cursor.execute("""
-        CREATE TABLE IF NOT EXISTS automation_failures (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            enquiry_id INTEGER,
-            customer_name TEXT,
-            stage TEXT NOT NULL,
-            error_type TEXT,
-            error_message TEXT,
-            retry_count INTEGER DEFAULT 0,
-            status TEXT DEFAULT 'Failed',
-            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
-            updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
-            FOREIGN KEY (enquiry_id) REFERENCES enquiries(id)
-        )
-    """)
+    connection = get_connection()
 
-    conn.commit()
-    conn.close()
+    try:
+        cursor = connection.cursor()
 
-    print("Automation failure tracking initialized successfully!")
+        cursor.execute("""
+            CREATE TABLE IF NOT EXISTS automation_failures (
 
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+                enquiry_id INTEGER,
+
+                customer_name TEXT,
+
+                stage TEXT NOT NULL,
+
+                error_type TEXT,
+
+                error_message TEXT,
+
+                retry_count INTEGER DEFAULT 0,
+
+                status TEXT DEFAULT 'Failed',
+
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+
+                updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+
+                FOREIGN KEY (enquiry_id)
+                REFERENCES enquiries(id)
+            )
+        """)
+
+        connection.commit()
+
+        print("Automation failure tracking initialized successfully!")
+
+    finally:
+        connection.close()
+
+
+# --------------------------------
+# RECORD AUTOMATION FAILURE
+# --------------------------------
 
 def record_automation_failure(
     enquiry_id,
@@ -563,13 +626,15 @@ def record_automation_failure(
     error_message,
     retry_count=0
 ):
-    conn = get_connection()
+
+    connection = get_connection()
 
     try:
-        cursor = conn.cursor()
+        cursor = connection.cursor()
 
         cursor.execute("""
             INSERT INTO automation_failures (
+
                 enquiry_id,
                 customer_name,
                 stage,
@@ -577,8 +642,11 @@ def record_automation_failure(
                 error_message,
                 retry_count,
                 status
+
             )
+
             VALUES (?, ?, ?, ?, ?, ?, 'Failed')
+
         """, (
             enquiry_id,
             customer_name,
@@ -588,15 +656,23 @@ def record_automation_failure(
             retry_count
         ))
 
-        conn.commit()
+        connection.commit()
 
         return cursor.lastrowid
 
     finally:
-        conn.close()
+        connection.close()
 
 
-def update_automation_failure_status(failure_id, new_status):
+# --------------------------------
+# UPDATE AUTOMATION FAILURE STATUS
+# --------------------------------
+
+def update_automation_failure_status(
+    failure_id,
+    new_status
+):
+
     allowed_statuses = [
         "Pending",
         "Retrying",
@@ -607,31 +683,40 @@ def update_automation_failure_status(failure_id, new_status):
     if new_status not in allowed_statuses:
         raise ValueError("Invalid automation failure status")
 
-    conn = get_connection()
+    connection = get_connection()
 
     try:
-        cursor = conn.cursor()
+        cursor = connection.cursor()
 
         cursor.execute("""
             UPDATE automation_failures
-            SET status = ?,
+
+            SET
+                status = ?,
                 updated_at = CURRENT_TIMESTAMP
+
             WHERE id = ?
+
         """, (new_status, failure_id))
 
-        conn.commit()
+        connection.commit()
 
         return cursor.rowcount > 0
 
     finally:
-        conn.close()
+        connection.close()
 
+
+# --------------------------------
+# GET ALL AUTOMATION FAILURES
+# --------------------------------
 
 def get_all_automation_failures():
-    conn = get_connection()
+
+    connection = get_connection()
 
     try:
-        cursor = conn.cursor()
+        cursor = connection.cursor()
 
         cursor.execute("""
             SELECT *
@@ -642,41 +727,49 @@ def get_all_automation_failures():
         return cursor.fetchall()
 
     finally:
-        conn.close()
+        connection.close()
 
+
+# --------------------------------
+# GET FAILED AUTOMATION TASKS
+# --------------------------------
 
 def get_failed_automation_tasks():
-    conn = get_connection()
+
+    connection = get_connection()
 
     try:
-        cursor = conn.cursor()
+        cursor = connection.cursor()
 
         cursor.execute("""
             SELECT *
             FROM automation_failures
+
             WHERE status = 'Failed'
+
             ORDER BY created_at DESC
         """)
 
         return cursor.fetchall()
 
     finally:
-        conn.close()
+        connection.close()
 
 
-# --------------------------------
+# ================================================
 # INITIALIZE ALL TABLES
-# --------------------------------
+# ================================================
 
 def initialize_all_tables():
+
     initialize_db()
     initialize_email_logs()
     initialize_automation_failures()
 
 
-# --------------------------------
+# ================================================
 # TEST DATABASE
-# --------------------------------
+# ================================================
 
 if __name__ == "__main__":
 
@@ -686,16 +779,16 @@ if __name__ == "__main__":
     print("------------------------")
 
     print("Database connection successful!")
-
-    print("\nENQUIRY COLUMNS")
+    print("Database location:", DB_PATH)
 
     connection = get_connection()
     cursor = connection.cursor()
 
+    print("\nENQUIRY COLUMNS")
+
     cursor.execute("PRAGMA table_info(enquiries)")
 
     for column in cursor.fetchall():
-
         print(column["name"])
 
     print("\nEMAIL HISTORY COLUMNS")
@@ -703,16 +796,7 @@ if __name__ == "__main__":
     cursor.execute("PRAGMA table_info(email_logs)")
 
     for column in cursor.fetchall():
-
         print(column["name"])
-
-    connection.close()
-
-    if __name__ == "__main__":
-        initialize_all_tables()
-
-    conn = get_connection()
-    cursor = conn.cursor()
 
     print("\nAUTOMATION FAILURE TABLE")
 
@@ -732,4 +816,4 @@ if __name__ == "__main__":
 
     print("Failure Records:", cursor.fetchall())
 
-    conn.close()
+    connection.close()
