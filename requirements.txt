@@ -10,3 +10,4 @@ fastapi
 uvicorn
 streamlit
 pydantic
+google-api-python-client
