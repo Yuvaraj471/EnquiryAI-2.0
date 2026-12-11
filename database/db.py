@@ -529,15 +529,149 @@ def get_emails_by_enquiry(enquiry_id):
 
     return records
 
+def initialize_automation_failures():
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS automation_failures (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            enquiry_id INTEGER,
+            customer_name TEXT,
+            stage TEXT NOT NULL,
+            error_type TEXT,
+            error_message TEXT,
+            retry_count INTEGER DEFAULT 0,
+            status TEXT DEFAULT 'Failed',
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (enquiry_id) REFERENCES enquiries(id)
+        )
+    """)
+
+    conn.commit()
+    conn.close()
+
+    print("Automation failure tracking initialized successfully!")
+
+
+def record_automation_failure(
+    enquiry_id,
+    customer_name,
+    stage,
+    error_type,
+    error_message,
+    retry_count=0
+):
+    conn = get_connection()
+
+    try:
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            INSERT INTO automation_failures (
+                enquiry_id,
+                customer_name,
+                stage,
+                error_type,
+                error_message,
+                retry_count,
+                status
+            )
+            VALUES (?, ?, ?, ?, ?, ?, 'Failed')
+        """, (
+            enquiry_id,
+            customer_name,
+            stage,
+            error_type,
+            str(error_message),
+            retry_count
+        ))
+
+        conn.commit()
+
+        return cursor.lastrowid
+
+    finally:
+        conn.close()
+
+
+def update_automation_failure_status(failure_id, new_status):
+    allowed_statuses = [
+        "Pending",
+        "Retrying",
+        "Recovered",
+        "Failed"
+    ]
+
+    if new_status not in allowed_statuses:
+        raise ValueError("Invalid automation failure status")
+
+    conn = get_connection()
+
+    try:
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            UPDATE automation_failures
+            SET status = ?,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE id = ?
+        """, (new_status, failure_id))
+
+        conn.commit()
+
+        return cursor.rowcount > 0
+
+    finally:
+        conn.close()
+
+
+def get_all_automation_failures():
+    conn = get_connection()
+
+    try:
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            SELECT *
+            FROM automation_failures
+            ORDER BY created_at DESC
+        """)
+
+        return cursor.fetchall()
+
+    finally:
+        conn.close()
+
+
+def get_failed_automation_tasks():
+    conn = get_connection()
+
+    try:
+        cursor = conn.cursor()
+
+        cursor.execute("""
+            SELECT *
+            FROM automation_failures
+            WHERE status = 'Failed'
+            ORDER BY created_at DESC
+        """)
+
+        return cursor.fetchall()
+
+    finally:
+        conn.close()
+
 
 # --------------------------------
 # INITIALIZE ALL TABLES
 # --------------------------------
 
 def initialize_all_tables():
-
     initialize_db()
     initialize_email_logs()
+    initialize_automation_failures()
 
 
 # --------------------------------
@@ -573,3 +707,29 @@ if __name__ == "__main__":
         print(column["name"])
 
     connection.close()
+
+    if __name__ == "__main__":
+        initialize_all_tables()
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    print("\nAUTOMATION FAILURE TABLE")
+
+    cursor.execute("""
+        SELECT name
+        FROM sqlite_master
+        WHERE type = 'table'
+        AND name = 'automation_failures'
+    """)
+
+    print("Table:", cursor.fetchall())
+
+    cursor.execute("""
+        SELECT *
+        FROM automation_failures
+    """)
+
+    print("Failure Records:", cursor.fetchall())
+
+    conn.close()

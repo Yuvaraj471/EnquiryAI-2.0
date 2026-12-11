@@ -1,0 +1,26 @@
+
+text,intent
+"Can you build a website that allows customers to book appointments and make online payments?",Service Request
+"We need an automated system to manage inventory and track orders for our retail business.",Service Request
+"Our company wants to develop a mobile application for field employee management.",Service Request
+"Could your team implement an AI-powered document processing solution for our organization?",Service Request
+"Could you give me an estimate of what it would cost to build a customer support chatbot?",Pricing Enquiry
+"What would we need to invest to get a custom CRM system developed?",Pricing Enquiry
+"Do you offer different packages depending on the size of the project?",Pricing Enquiry
+"We have a limited budget for this project. Can you share your development charges?",Pricing Enquiry
+"Would your team be available for a discussion about our upcoming software project?",Meeting Request
+"Can we arrange a video call to go through the project requirements?",Meeting Request
+"I would like to book an appointment with your technical team this Friday.",Meeting Request
+"Please let me know when we can meet to discuss the proposed solution.",Meeting Request
+"Our application keeps crashing whenever users try to upload documents. Can you investigate?",Support Request
+"I cannot access my account even after resetting my password. Please assist.",Support Request
+"The chatbot has stopped responding since yesterday. We need technical assistance.",Support Request
+"We are receiving an error while generating reports in the existing system.",Support Request
+"We are looking for a technology partner to jointly develop AI solutions for businesses.",Partnership
+"Our startup would like to collaborate with your team on a research and development initiative.",Partnership
+"Would you be interested in exploring a strategic collaboration between our companies?",Partnership
+"We want to discuss a potential joint venture involving our software products.",Partnership
+"Where is your company located and what industries do you generally work with?",General Enquiry
+"I came across your company online and would like to understand more about your organization.",General Enquiry
+"Do you work with small businesses as well as larger enterprises?",General Enquiry
+"Could you tell me more about your team's background and areas of expertise?",General Enquiry

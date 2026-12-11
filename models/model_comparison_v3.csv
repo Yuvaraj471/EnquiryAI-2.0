@@ -1,0 +1,4 @@
+Model,Accuracy,Precision,Recall,F1 Score
+Original Model,76.67,82.61,76.67,77.61
+Candidate V2,85.0,86.79,85.0,85.08
+Candidate V3,86.67,87.94,86.67,86.75

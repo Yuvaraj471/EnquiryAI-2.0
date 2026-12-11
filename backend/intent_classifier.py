@@ -1,21 +1,48 @@
+
+import os
 import joblib
 
-# Load trained model
-model = joblib.load("models/intent_model.pkl")
+# --------------------------------------------------
+# PROJECT ROOT
+# --------------------------------------------------
 
-# Load TF-IDF vectorizer
-vectorizer = joblib.load("models/tfidf_vectorizer.pkl")
+PROJECT_ROOT = os.path.dirname(
+    os.path.dirname(os.path.abspath(__file__))
+)
 
+# --------------------------------------------------
+# CANDIDATE MODEL V3
+# --------------------------------------------------
+
+MODEL_PATH = os.path.join(
+    PROJECT_ROOT,
+    "models",
+    "intent_model_candidate_v3.pkl"
+)
+
+VECTORIZER_PATH = os.path.join(
+    PROJECT_ROOT,
+    "models",
+    "tfidf_vectorizer_candidate_v3.pkl"
+)
+
+model = joblib.load(MODEL_PATH)
+vectorizer = joblib.load(VECTORIZER_PATH)
+
+
+# --------------------------------------------------
+# INTENT PREDICTION
+# --------------------------------------------------
 
 def predict_intent(enquiry):
 
-    # Convert enquiry into numerical features
+    if not isinstance(enquiry, str) or not enquiry.strip():
+        raise ValueError("Enquiry must be a non-empty string.")
+
     enquiry_vector = vectorizer.transform([enquiry])
 
-    # Predict intent
     prediction = model.predict(enquiry_vector)[0]
 
-    # Get prediction confidence
     probabilities = model.predict_proba(enquiry_vector)[0]
 
     confidence = max(probabilities) * 100
@@ -23,29 +50,24 @@ def predict_intent(enquiry):
     return prediction, confidence
 
 
-# Test the classifier
+# --------------------------------------------------
+# TESTING
+# --------------------------------------------------
+
 if __name__ == "__main__":
 
     test_enquiries = [
-        "I want to build an AI chatbot for my online store.",
-        "Can you send me your quotation?",
-        "I would like to arrange a call with your team.",
-        "My website keeps showing an error.",
-        "We want to collaborate on an AI project.",
-        "Tell me about your company's background.",
-        "I need help improving my business website.",
-        "What is the monthly subscription fee?",
-        "Can someone contact me to discuss my requirements?",
-        "I cannot access my existing account."
+        "What is the estimated cost of developing a CRM?",
+        "I would like to schedule a meeting with your team.",
+        "We are looking for a business partnership.",
+        "Our website is experiencing a technical issue.",
+        "Tell me more about your company."
     ]
-
-    print("\nENQUIRYAI 2.0 - INTENT PREDICTION")
-    print("----------------------------------")
 
     for enquiry in test_enquiries:
 
         intent, confidence = predict_intent(enquiry)
 
-        print("\nCustomer Enquiry:", enquiry)
+        print("\nEnquiry:", enquiry)
         print("Predicted Intent:", intent)
         print("Confidence:", round(confidence, 2), "%")

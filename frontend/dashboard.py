@@ -30,7 +30,9 @@ from database.db import (
     update_follow_up_status,
     get_all_follow_ups,
     get_overdue_follow_ups,
-    get_all_email_logs
+    get_all_email_logs,
+    get_all_automation_failures,
+    update_automation_failure_status
 )
 
 from backend.email_service import send_email
@@ -46,6 +48,15 @@ from backend.followup_intelligence import (
 
 from backend.followup_message_generator import (
     generate_followup_message
+)
+
+
+from backend.lead_attention import (
+    get_leads_requiring_attention
+)
+
+from backend.ai_lead_recommender import (
+    generate_ai_lead_recommendation
 )
 
 
@@ -183,6 +194,8 @@ page = st.sidebar.radio(
     [
         "Dashboard",
         "Customer Enquiries",
+        "Lead Attention Center",
+        "AI Lead Recommendations",
         "Follow-ups",
         "Email Approval",
         "Email History",
@@ -549,7 +562,587 @@ elif page == "Customer Enquiries":
 
 
 # ==================================================
-# 3. FOLLOW-UPS PAGE
+# 3. LEAD ATTENTION CENTER
+# ==================================================
+
+elif page == "Lead Attention Center":
+
+    st.title("Lead Attention Center")
+    st.write(
+        "Identify enquiries that need action and prioritize "
+        "customers based on follow-up urgency and missing information."
+    )
+
+    try:
+        attention_leads = get_leads_requiring_attention()
+        all_enquiries = load_enquiries()
+
+        # Map complete database records by their unique enquiry ID.
+        customer_map = {
+            item.get("id"): item
+            for item in all_enquiries
+            if item.get("id") is not None
+        }
+
+        critical_count = sum(
+            lead.get("attention_level") == "Critical"
+            for lead in attention_leads
+        )
+        high_count = sum(
+            lead.get("attention_level") == "High"
+            for lead in attention_leads
+        )
+        medium_count = sum(
+            lead.get("attention_level") == "Medium"
+            for lead in attention_leads
+        )
+
+        metric1, metric2, metric3, metric4 = st.columns(4)
+        metric1.metric("Needs Attention", len(attention_leads))
+        metric2.metric("Critical", critical_count)
+        metric3.metric("High", high_count)
+        metric4.metric("Medium", medium_count)
+
+        st.divider()
+
+        if not attention_leads:
+            st.success(
+                "All leads are currently in good standing. "
+                "No immediate attention is required."
+            )
+        else:
+            filter_col, search_col = st.columns([1, 2])
+
+            with filter_col:
+                selected_level = st.selectbox(
+                    "Filter by Attention Level",
+                    ["All", "Critical", "High", "Medium"],
+                    key="attention_level_filter"
+                )
+
+            with search_col:
+                attention_search = st.text_input(
+                    "Search Leads",
+                    placeholder="Search by customer name, email or company...",
+                    key="attention_lead_search"
+                )
+
+            filtered_attention = attention_leads
+
+            if selected_level != "All":
+                filtered_attention = [
+                    lead for lead in filtered_attention
+                    if lead.get("attention_level") == selected_level
+                ]
+
+            if attention_search.strip():
+                query = attention_search.strip().lower()
+                matching_leads = []
+
+                for lead in filtered_attention:
+                    customer = customer_map.get(lead.get("customer_id"), {})
+                    searchable_text = " ".join([
+                        str(lead.get("customer_name") or ""),
+                        str(customer.get("email") or ""),
+                        str(customer.get("company") or ""),
+                    ]).lower()
+
+                    if query in searchable_text:
+                        matching_leads.append(lead)
+
+                filtered_attention = matching_leads
+
+            st.divider()
+            st.subheader("Leads Requiring Attention")
+
+            if not filtered_attention:
+                st.info("No leads match the selected filter or search.")
+            else:
+                for lead in filtered_attention:
+                    customer = customer_map.get(
+                        lead.get("customer_id"), {}
+                    )
+
+                    level = lead.get("attention_level", "Medium")
+                    customer_name = lead.get("customer_name", "Unknown")
+                    customer_id = lead.get("customer_id")
+
+                    with st.container(border=True):
+                        title_col, level_col = st.columns([4, 1])
+
+                        with title_col:
+                            st.markdown(
+                                f"### {customer_name}"
+                            )
+                            st.caption(
+                                f"Enquiry ID: {customer_id if customer_id is not None else 'Unavailable'}"
+                            )
+
+                        with level_col:
+                            if level == "Critical":
+                                st.error(f"{level} Attention")
+                            elif level == "High":
+                                st.warning(f"{level} Attention")
+                            else:
+                                st.info(f"{level} Attention")
+
+                        info_col1, info_col2, info_col3 = st.columns(3)
+
+                        info_col1.write(
+                            f"**Company:** {customer.get('company') or 'Not provided'}"
+                        )
+                        info_col2.write(
+                            f"**Email:** {customer.get('email') or 'Not provided'}"
+                        )
+                        info_col3.write(
+                            f"**Lead Priority:** {customer.get('priority') or 'Not available'}"
+                        )
+
+                        st.markdown("**Why this lead needs attention**")
+                        for reason in lead.get("reasons", []):
+                            st.write(f"- {reason}")
+
+                        st.markdown("**Recommended Action**")
+                        st.success(
+                            lead.get(
+                                "recommended_action",
+                                "Review this enquiry and decide the next action."
+                            )
+                        )
+
+                        with st.expander("View Enquiry Details"):
+                            st.write(
+                                "**Lead Status:**",
+                                customer.get("status") or "Not available"
+                            )
+                            st.write(
+                                "**Follow-up Date:**",
+                                customer.get("follow_up_date") or "Not scheduled"
+                            )
+                            st.write(
+                                "**Follow-up Status:**",
+                                customer.get("follow_up_status") or "Not available"
+                            )
+                            st.write(
+                                "**Required Service:**",
+                                customer.get("required_service") or "Not provided"
+                            )
+                            st.write("**Original Enquiry:**")
+                            st.write(
+                                customer.get("enquiry") or "No enquiry text available."
+                            )
+
+        st.divider()
+        if st.button(
+            "Refresh Lead Attention",
+            use_container_width=True,
+            key="refresh_lead_attention"
+        ):
+            st.rerun()
+
+    except Exception as error:
+        st.error(
+            f"Unable to load Lead Attention Center: {error}"
+        )
+        st.exception(error)
+
+
+# ==================================================
+# 4. AI LEAD RECOMMENDATIONS PAGE
+# ==================================================
+
+elif page == "AI Lead Recommendations":
+
+    st.title("AI Lead Recommendations")
+    st.write(
+        "Use Gemini to analyze customer enquiries and recommend "
+        "which leads to contact, why they matter and what to do next."
+    )
+
+    try:
+        enquiries = load_enquiries()
+        attention_leads = get_leads_requiring_attention()
+
+        if not enquiries:
+            st.info("No customer enquiries are available yet.")
+        else:
+            # Match the rule-based attention analysis to the full enquiry.
+            attention_map = {
+                str(lead.get("customer_id")): lead
+                for lead in attention_leads
+                if lead.get("customer_id") is not None
+            }
+
+            enquiries_df = pd.DataFrame(enquiries)
+
+            metric1, metric2, metric3 = st.columns(3)
+            metric1.metric("Total Leads", len(enquiries))
+            metric2.metric(
+                "Hot Leads",
+                sum(item.get("priority") == "Hot Lead" for item in enquiries)
+            )
+            metric3.metric(
+                "Needs Attention",
+                len(attention_leads)
+            )
+
+            st.divider()
+            st.subheader("Select a Customer")
+
+            search_text = st.text_input(
+                "Search customers",
+                placeholder="Search by name, email or company...",
+                key="ai_recommendation_search"
+            )
+
+            filtered_enquiries = enquiries
+
+            if search_text.strip():
+                query = search_text.strip().lower()
+                filtered_enquiries = [
+                    item for item in enquiries
+                    if query in " ".join([
+                        str(item.get("customer_name") or ""),
+                        str(item.get("email") or ""),
+                        str(item.get("company") or "")
+                    ]).lower()
+                ]
+
+            if not filtered_enquiries:
+                st.warning("No customers match your search.")
+            else:
+                customer_options = {
+                    (
+                        f"#{item.get('id')} - "
+                        f"{item.get('customer_name') or 'Unknown Customer'} "
+                        f"({item.get('company') or 'No company'})"
+                    ): item.get("id")
+                    for item in filtered_enquiries
+                }
+
+                selected_label = st.selectbox(
+                    "Choose a lead to analyze",
+                    list(customer_options.keys()),
+                    key="ai_recommendation_customer"
+                )
+
+                selected_id = customer_options[selected_label]
+                customer = next(
+                    (
+                        item for item in enquiries
+                        if item.get("id") == selected_id
+                    ),
+                    None
+                )
+
+                if customer is not None:
+                    attention_result = attention_map.get(
+                        str(selected_id),
+                        {
+                            "customer_id": selected_id,
+                            "customer_name": customer.get("customer_name"),
+                            "attention_level": "Low",
+                            "needs_attention": False,
+                            "reasons": [],
+                            "recommended_action": (
+                                "Continue normal follow-up and monitor "
+                                "the customer's response."
+                            )
+                        }
+                    )
+
+                    customer_data = {
+                        "customer_name": customer.get("customer_name"),
+                        "email": customer.get("email"),
+                        "company": customer.get("company"),
+                        "required_service": customer.get("required_service"),
+                        "budget": customer.get("budget"),
+                        "timeline": customer.get("timeline"),
+                        "requirements": customer.get("requirements")
+                    }
+
+                    lead_result = {
+                        "lead_score": customer.get("lead_score"),
+                        "priority": customer.get("priority")
+                    }
+
+                    st.divider()
+                    st.subheader("Lead Overview")
+
+                    info1, info2, info3, info4 = st.columns(4)
+                    info1.metric(
+                        "Lead Priority",
+                        customer.get("priority") or "Not available"
+                    )
+                    info2.metric(
+                        "Lead Score",
+                        customer.get("lead_score")
+                        if customer.get("lead_score") is not None
+                        else "N/A"
+                    )
+                    info3.metric(
+                        "Attention Level",
+                        attention_result.get("attention_level", "Low")
+                    )
+                    info4.metric(
+                        "Lead Status",
+                        customer.get("status") or "Not available"
+                    )
+
+                    with st.expander("View Customer Enquiry Details"):
+                        st.write(
+                            "**Customer:**",
+                            customer.get("customer_name") or "Not provided"
+                        )
+                        st.write(
+                            "**Email:**",
+                            customer.get("email") or "Not provided"
+                        )
+                        st.write(
+                            "**Company:**",
+                            customer.get("company") or "Not provided"
+                        )
+                        st.write(
+                            "**Intent:**",
+                            customer.get("intent") or "Not available"
+                        )
+                        st.write(
+                            "**Required Service:**",
+                            customer.get("required_service") or "Not provided"
+                        )
+                        st.write("**Original Enquiry:**")
+                        st.write(
+                            customer.get("enquiry")
+                            or "No enquiry text available."
+                        )
+
+                    if attention_result.get("reasons"):
+                        st.markdown("**Existing attention signals**")
+                        for reason in attention_result.get("reasons", []):
+                            st.write(f"- {reason}")
+                    else:
+                        st.info(
+                            "The rule-based attention engine has not flagged "
+                            "this lead for urgent attention."
+                        )
+
+                    st.divider()
+                    st.subheader("Generate AI Recommendation")
+                    st.caption(
+                        "Gemini analyzes the selected enquiry when you click "
+                        "the button. Results are shown for review and are not "
+                        "automatically sent to the customer."
+                    )
+
+                    result_key = f"ai_lead_recommendation_{selected_id}"
+
+                    if st.button(
+                        "Generate AI Lead Recommendation",
+                        type="primary",
+                        use_container_width=True,
+                        key=f"generate_ai_recommendation_{selected_id}"
+                    ):
+                        try:
+                            with st.spinner(
+                                "Gemini is analyzing the customer enquiry..."
+                            ):
+                                result = generate_ai_lead_recommendation(
+                                    enquiry=customer.get("enquiry") or "",
+                                    intent=customer.get("intent") or "Unknown",
+                                    customer_data=customer_data,
+                                    lead_result=lead_result,
+                                    attention_result=attention_result
+                                )
+
+                            if result.get("success"):
+                                st.session_state[result_key] = (
+                                    result.get("recommendation")
+                                )
+                                st.success(
+                                    "AI lead recommendation generated successfully."
+                                )
+                            else:
+                                st.session_state.pop(result_key, None)
+                                st.error(
+                                    "Recommendation generation failed: "
+                                    f"{result.get('error', 'Unknown error')}"
+                                )
+                        except Exception as error:
+                            st.error(
+                                f"Unable to generate recommendation: {error}"
+                            )
+
+                    recommendation = st.session_state.get(result_key)
+
+                    if recommendation:
+                        st.divider()
+                        st.subheader("Gemini Recommendation")
+
+                        priority = recommendation.get(
+                            "contact_priority", "Not available"
+                        )
+                        if priority == "Immediate":
+                            st.error(f"Contact Priority: {priority}")
+                        elif priority == "High":
+                            st.warning(f"Contact Priority: {priority}")
+                        elif priority == "Medium":
+                            st.info(f"Contact Priority: {priority}")
+                        else:
+                            st.success(f"Contact Priority: {priority}")
+
+                        st.markdown("### AI Reasoning")
+                        st.write(
+                            recommendation.get(
+                                "reasoning", "No reasoning was provided."
+                            )
+                        )
+
+                        st.markdown("### Recommended Action")
+                        st.success(
+                            recommendation.get(
+                                "recommended_action",
+                                "Review the enquiry and decide the next step."
+                            )
+                        )
+
+                        st.markdown("### Opportunity Signals")
+                        opportunity_signals = recommendation.get(
+                            "opportunity_signals", []
+                        )
+                        if opportunity_signals:
+                            for signal in opportunity_signals:
+                                st.write(f"- {signal}")
+                        else:
+                            st.write("No specific opportunity signals identified.")
+
+                        st.markdown("### Missing Information")
+                        missing_information = recommendation.get(
+                            "missing_information", []
+                        )
+                        if missing_information:
+                            for missing_item in missing_information:
+                                st.write(f"- {missing_item}")
+                        else:
+                            st.write("No important missing information identified.")
+
+                        st.markdown("### Suggested Customer Message")
+                        suggested_message = recommendation.get(
+                            "suggested_message", ""
+                        )
+                        edited_message = st.text_area(
+                            "Review and edit this message",
+                            value=suggested_message,
+                            height=180,
+                            key=f"ai_recommendation_message_{selected_id}"
+                        )
+
+                        st.download_button(
+                            "Download Suggested Message",
+                            data=edited_message,
+                            file_name=(
+                                f"ai_lead_message_{selected_id}.txt"
+                            ),
+                            mime="text/plain",
+                            disabled=not edited_message.strip(),
+                            key=f"download_ai_message_{selected_id}"
+                        )
+
+                        st.caption(
+                            "This message is only a suggestion. It is not "
+                            "sent automatically. Review all details before "
+                            "using it."
+                        )
+
+                        # --------------------------------------------------
+                        # SCHEDULE A FOLLOW-UP FROM THE AI RECOMMENDATION
+                        # --------------------------------------------------
+
+                        st.divider()
+                        st.subheader("Schedule Follow-up from AI Recommendation")
+                        st.write(
+                            "Convert the recommended action into a follow-up "
+                            "record. This only schedules the task; it does not "
+                            "send an email."
+                        )
+
+                        default_followup_note = (
+                            recommendation.get("recommended_action")
+                            or "Contact the customer to discuss the enquiry."
+                        )
+
+                        with st.form(
+                            key=f"ai_schedule_followup_form_{selected_id}"
+                        ):
+                            st.text_input(
+                                "Customer",
+                                value=customer.get("customer_name") or "",
+                                disabled=True
+                            )
+                            st.text_input(
+                                "Customer Email",
+                                value=customer.get("email") or "",
+                                disabled=True
+                            )
+                            ai_followup_date = st.date_input(
+                                "Follow-up Date",
+                                value=date.today() + timedelta(days=1),
+                                min_value=date.today(),
+                                key=f"ai_followup_date_{selected_id}"
+                            )
+                            ai_followup_note = st.text_area(
+                                "Follow-up Notes",
+                                value=default_followup_note,
+                                height=130,
+                                key=f"ai_followup_note_{selected_id}"
+                            )
+
+                            schedule_ai_followup = st.form_submit_button(
+                                "Schedule AI-Recommended Follow-up",
+                                type="primary",
+                                use_container_width=True
+                            )
+
+                        if schedule_ai_followup:
+                            if not ai_followup_note.strip():
+                                st.error("Please enter a follow-up note.")
+                            else:
+                                try:
+                                    saved = schedule_follow_up(
+                                        selected_id,
+                                        ai_followup_date.isoformat(),
+                                        ai_followup_note.strip()
+                                    )
+
+                                    if saved:
+                                        st.success(
+                                            "AI-recommended follow-up scheduled "
+                                            "successfully!"
+                                        )
+                                        st.info(
+                                            "You can view it in the Follow-ups "
+                                            "page. The scheduled automation "
+                                            "will process it when it becomes due."
+                                        )
+                                        st.rerun()
+                                    else:
+                                        st.error(
+                                            "Unable to schedule this follow-up. "
+                                            "The selected customer record may "
+                                            "no longer exist."
+                                        )
+                                except Exception as schedule_error:
+                                    st.error(
+                                        "Follow-up scheduling failed: "
+                                        f"{schedule_error}"
+                                    )
+
+    except Exception as error:
+        st.error(f"Unable to load AI Lead Recommendations: {error}")
+        st.exception(error)
+
+
+# ==================================================
+# 5. FOLLOW-UPS PAGE
 # ==================================================
 
 elif page == "Follow-ups":
@@ -1002,7 +1595,7 @@ elif page == "Follow-ups":
 
 
 # ==================================================
-# 4. EMAIL APPROVAL PAGE
+# 6. EMAIL APPROVAL PAGE
 # ==================================================
 
 elif page == "Email Approval":
@@ -1190,7 +1783,7 @@ elif page == "Email Approval":
 
 
 # ==================================================
-# 5. EMAIL HISTORY PAGE
+# 7. EMAIL HISTORY PAGE
 # ==================================================
 
 elif page == "Email History":
@@ -1327,10 +1920,8 @@ elif page == "Email History":
         )
 
 
-
-
 # ==================================================
-# 6. AUTOMATION CONTROL CENTER
+# 8. AUTOMATION CONTROL CENTER
 # ==================================================
 
 elif page == "Automation Control Center":
@@ -1431,7 +2022,7 @@ elif page == "Automation Control Center":
     st.divider()
 
     # --------------------------------------------------
-    # LOAD AND PARSE EXECUTION LOG
+    # EXECUTION OVERVIEW
     # --------------------------------------------------
 
     st.subheader("Execution Overview")
@@ -1445,31 +2036,44 @@ elif page == "Automation Control Center":
                 encoding="utf-8",
                 errors="replace"
             )
+
             execution_blocks = re.split(
                 r"(?=ENQUIRYAI SCHEDULED AUTOMATION)",
                 log_text
             )
+
             execution_blocks = [
                 block for block in execution_blocks
                 if "ENQUIRYAI SCHEDULED AUTOMATION" in block
             ]
+
         except OSError as error:
             st.error(f"Unable to read automation log: {error}")
+
     else:
-        st.info("No automation log exists yet. Run the worker to create it.")
+        st.info(
+            "No automation log exists yet. Run the worker to create it."
+        )
 
     run_rows = []
 
     for block in execution_blocks:
+
         timestamp_match = re.search(
-            r"Execution Time:\s*(.+)", block
+            r"Execution Time:\s*(.+)",
+            block
         )
+
         status_match = re.search(
-            r"Execution Status:\s*(SUCCESS|FAILED)", block
+            r"Execution Status:\s*(SUCCESS|FAILED)",
+            block
         )
+
         drafts_match = re.search(
-            r"New Drafts Generated:\s*(\d+)", block
+            r"New Drafts Generated:\s*(\d+)",
+            block
         )
+
         error_match = re.search(
             r"^Error:\s*(.+)$",
             block,
@@ -1498,32 +2102,66 @@ elif page == "Automation Control Center":
     run_rows.reverse()
 
     total_runs = len(run_rows)
-    successful_runs = sum(row["Status"] == "SUCCESS" for row in run_rows)
-    failed_runs = sum(row["Status"] == "FAILED" for row in run_rows)
-    incomplete_runs = sum(row["Status"] == "Incomplete" for row in run_rows)
-    total_drafts = sum(row["Drafts Generated"] for row in run_rows)
+
+    successful_runs = sum(
+        row["Status"] == "SUCCESS"
+        for row in run_rows
+    )
+
+    failed_runs = sum(
+        row["Status"] == "FAILED"
+        for row in run_rows
+    )
+
+    incomplete_runs = sum(
+        row["Status"] == "Incomplete"
+        for row in run_rows
+    )
+
+    total_drafts = sum(
+        row["Drafts Generated"]
+        for row in run_rows
+    )
 
     latest_run = run_rows[0] if run_rows else None
 
     col1, col2, col3, col4 = st.columns(4)
+
     col1.metric("Total Executions", total_runs)
     col2.metric("Successful Runs", successful_runs)
     col3.metric("Failed Runs", failed_runs)
     col4.metric("Drafts Generated", total_drafts)
 
     if latest_run:
+
         col1, col2, col3 = st.columns(3)
-        col1.metric("Latest Execution", latest_run["Execution Time"])
-        col2.metric("Latest Status", latest_run["Status"])
-        col3.metric("Incomplete Runs", incomplete_runs)
+
+        col1.metric(
+            "Latest Execution",
+            latest_run["Execution Time"]
+        )
+
+        col2.metric(
+            "Latest Status",
+            latest_run["Status"]
+        )
+
+        col3.metric(
+            "Incomplete Runs",
+            incomplete_runs
+        )
 
         if latest_run["Status"] == "SUCCESS":
-            st.success("The latest recorded automation run succeeded.")
+            st.success(
+                "The latest recorded automation run succeeded."
+            )
+
         elif latest_run["Status"] == "FAILED":
             st.error(
                 "The latest recorded automation run failed: "
                 + latest_run["Error"]
             )
+
         else:
             st.warning(
                 "The latest log entry has no final status. "
@@ -1539,20 +2177,26 @@ elif page == "Automation Control Center":
     st.subheader("Execution History")
 
     if run_rows:
+
         history_df = pd.DataFrame(run_rows)
+
         st.dataframe(
             history_df,
             use_container_width=True,
             hide_index=True
         )
+
         st.download_button(
             "Download Execution History",
             data=history_df.to_csv(index=False).encode("utf-8"),
             file_name="enquiryai_execution_history.csv",
             mime="text/csv"
         )
+
     else:
-        st.info("Execution history will appear here after the worker runs.")
+        st.info(
+            "Execution history will appear here after the worker runs."
+        )
 
     st.divider()
 
@@ -1563,6 +2207,7 @@ elif page == "Automation Control Center":
     st.subheader("Automation Draft Monitoring")
 
     try:
+
         automation_drafts = [
             dict(draft)
             for draft in get_all_automation_drafts()
@@ -1572,20 +2217,24 @@ elif page == "Automation Control Center":
             draft.get("status") == "Pending"
             for draft in automation_drafts
         )
+
         draft_sent = sum(
             draft.get("status") == "Sent"
             for draft in automation_drafts
         )
+
         draft_rejected = sum(
             draft.get("status") == "Rejected"
             for draft in automation_drafts
         )
+
         draft_approved = sum(
             draft.get("status") == "Approved"
             for draft in automation_drafts
         )
 
         col1, col2, col3, col4, col5 = st.columns(5)
+
         col1.metric("Total Drafts", len(automation_drafts))
         col2.metric("Pending", draft_pending)
         col3.metric("Approved", draft_approved)
@@ -1593,8 +2242,11 @@ elif page == "Automation Control Center":
         col5.metric("Rejected", draft_rejected)
 
         if automation_drafts:
+
             draft_rows = []
+
             for draft in automation_drafts:
+
                 draft_rows.append({
                     "Draft ID": draft.get("id"),
                     "Customer": draft.get("customer_name"),
@@ -1610,6 +2262,7 @@ elif page == "Automation Control Center":
                 use_container_width=True,
                 hide_index=True
             )
+
         else:
             st.info("No automation drafts have been created yet.")
 
@@ -1619,29 +2272,204 @@ elif page == "Automation Control Center":
     st.divider()
 
     # --------------------------------------------------
+    # AUTOMATION FAILURE MONITORING
+    # --------------------------------------------------
+
+    st.subheader("Automation Failure Monitoring")
+
+    try:
+
+        failures = [
+            dict(record)
+            for record in get_all_automation_failures()
+        ]
+
+        if failures:
+
+            failed_count = sum(
+                item.get("status") == "Failed"
+                for item in failures
+            )
+
+            retrying_count = sum(
+                item.get("status") == "Retrying"
+                for item in failures
+            )
+
+            recovered_count = sum(
+                item.get("status") == "Recovered"
+                for item in failures
+            )
+
+            col1, col2, col3, col4 = st.columns(4)
+
+            col1.metric("Total Failures", len(failures))
+            col2.metric("Failed", failed_count)
+            col3.metric("Retrying", retrying_count)
+            col4.metric("Recovered", recovered_count)
+
+            st.divider()
+
+            failure_df = pd.DataFrame(failures)
+
+            display_columns = [
+                "id",
+                "enquiry_id",
+                "customer_name",
+                "stage",
+                "error_type",
+                "retry_count",
+                "status",
+                "created_at"
+            ]
+
+            available_columns = [
+                column for column in display_columns
+                if column in failure_df.columns
+            ]
+
+            st.dataframe(
+                failure_df[available_columns],
+                use_container_width=True,
+                hide_index=True
+            )
+
+            st.divider()
+
+            st.subheader("Failure Details")
+
+            failure_options = {
+                (
+                    f"Failure #{item['id']} - "
+                    f"{item.get('customer_name') or 'Unknown'} "
+                    f"({item.get('stage') or 'Unknown Stage'})"
+                ): item
+                for item in failures
+            }
+
+            selected_failure_label = st.selectbox(
+                "Select a failure",
+                list(failure_options.keys()),
+                key="selected_automation_failure"
+            )
+
+            selected_failure = failure_options[
+                selected_failure_label
+            ]
+
+            st.write(
+                "**Error Type:**",
+                selected_failure.get("error_type")
+            )
+
+            st.write("**Error Message:**")
+
+            st.error(
+                selected_failure.get("error_message")
+                or "No error details."
+            )
+
+            st.write(
+                "**Retry Count:**",
+                selected_failure.get("retry_count", 0)
+            )
+
+            st.write(
+                "**Current Status:**",
+                selected_failure.get("status")
+            )
+
+            st.write(
+                "**Created At:**",
+                selected_failure.get("created_at")
+            )
+
+            st.write(
+                "**Last Updated:**",
+                selected_failure.get("updated_at")
+            )
+
+            if selected_failure.get("status") == "Failed":
+
+                if st.button(
+                    "Mark Failure as Pending",
+                    key=f"mark_failure_pending_{selected_failure['id']}"
+                ):
+
+                    updated = update_automation_failure_status(
+                        selected_failure["id"],
+                        "Pending"
+                    )
+
+                    if updated:
+                        st.success(
+                            "Failure status updated to Pending."
+                        )
+                        st.rerun()
+
+                    else:
+                        st.error(
+                            "Unable to update failure status."
+                        )
+
+                st.caption(
+                    "This changes the failure record's status only. "
+                    "It does not execute a retry."
+                )
+
+        else:
+
+            st.success(
+                "No automation failures recorded. "
+                "Your failure tracking system is ready."
+            )
+
+    except Exception as error:
+
+        st.error(
+            f"Unable to load automation failures: {error}"
+        )
+
+    st.divider()
+
+    # --------------------------------------------------
     # LOG VIEWER AND REFRESH
     # --------------------------------------------------
 
     st.subheader("Automation Logs")
+
     st.caption(f"Log file: {LOG_FILE}")
 
     if log_text:
-        with st.expander("View recent log output", expanded=False):
-            st.code(log_text[-15000:], language="text")
+
+        with st.expander(
+            "View recent log output",
+            expanded=False
+        ):
+            st.code(
+                log_text[-15000:],
+                language="text"
+            )
+
     else:
+
         st.info("There is no log output to display yet.")
 
-    if st.button("Refresh Control Center", use_container_width=True):
+    if st.button(
+        "Refresh Control Center",
+        use_container_width=True
+    ):
         st.rerun()
 
 
 # ==================================================
-# 7. AUTOMATION ANALYTICS PAGE
+# 9. AUTOMATION ANALYTICS PAGE
 # ==================================================
 
 elif page == "Automation Analytics":
 
     st.title("Automation Analytics")
+
     st.write(
         "Monitor scheduled worker executions, draft generation "
         "and automation failures."
@@ -1650,30 +2478,39 @@ elif page == "Automation Analytics":
     LOG_FILE = Path(PROJECT_ROOT) / "logs" / "automation.log"
 
     if not LOG_FILE.exists():
+
         st.warning(
             "No automation log file was found yet. Run "
             "`python -m backend.scheduled_worker` or wait for "
             "Windows Task Scheduler to execute the worker."
         )
-    else:
-        try:
-            log_text = LOG_FILE.read_text(encoding="utf-8", errors="replace")
 
-            # Each worker execution starts with this marker.
+    else:
+
+        try:
+
+            log_text = LOG_FILE.read_text(
+                encoding="utf-8",
+                errors="replace"
+            )
+
             execution_blocks = re.split(
                 r"(?=ENQUIRYAI SCHEDULED AUTOMATION)",
                 log_text
             )
+
             execution_blocks = [
                 block for block in execution_blocks
                 if "ENQUIRYAI SCHEDULED AUTOMATION" in block
             ]
 
             total_runs = len(execution_blocks)
+
             successful_runs = sum(
                 "Execution Status: SUCCESS" in block
                 for block in execution_blocks
             )
+
             failed_runs = sum(
                 "Execution Status: FAILED" in block
                 for block in execution_blocks
@@ -1683,20 +2520,27 @@ elif page == "Automation Analytics":
             run_rows = []
 
             for block in execution_blocks:
+
                 timestamp_match = re.search(
-                    r"Execution Time:\s*(.+)", block
+                    r"Execution Time:\s*(.+)",
+                    block
                 )
+
                 status_match = re.search(
-                    r"Execution Status:\s*(SUCCESS|FAILED)", block
+                    r"Execution Status:\s*(SUCCESS|FAILED)",
+                    block
                 )
+
                 drafts_match = re.search(
-                    r"New Drafts Generated:\s*(\d+)", block
+                    r"New Drafts Generated:\s*(\d+)",
+                    block
                 )
 
                 drafts_count = (
                     int(drafts_match.group(1))
                     if drafts_match else 0
                 )
+
                 total_drafts += drafts_count
 
                 run_rows.append({
@@ -1711,7 +2555,6 @@ elif page == "Automation Analytics":
                     "Drafts Generated": drafts_count
                 })
 
-            # Read the most recent run first.
             run_rows.reverse()
 
             latest_execution = (
@@ -1722,6 +2565,7 @@ elif page == "Automation Analytics":
             st.subheader("Automation Overview")
 
             col1, col2, col3, col4, col5 = st.columns(5)
+
             col1.metric("Total Executions", total_runs)
             col2.metric("Successful Runs", successful_runs)
             col3.metric("Failed Runs", failed_runs)
@@ -1729,54 +2573,86 @@ elif page == "Automation Analytics":
             col5.metric("Latest Execution", latest_execution)
 
             st.divider()
+
             st.subheader("Execution Status")
 
             if total_runs:
+
                 status_data = pd.DataFrame({
                     "Status": ["Successful", "Failed"],
-                    "Executions": [successful_runs, failed_runs]
+                    "Executions": [
+                        successful_runs,
+                        failed_runs
+                    ]
                 })
+
                 st.bar_chart(
                     status_data.set_index("Status"),
                     use_container_width=True
                 )
+
             else:
-                st.info("No complete automation executions found in the log.")
+
+                st.info(
+                    "No complete automation executions found in the log."
+                )
 
             st.divider()
+
             st.subheader("Recent Execution History")
 
             if run_rows:
+
                 history_df = pd.DataFrame(run_rows)
+
                 st.dataframe(
                     history_df,
                     use_container_width=True,
                     hide_index=True
                 )
 
-                csv_data = history_df.to_csv(index=False).encode("utf-8")
+                csv_data = history_df.to_csv(
+                    index=False
+                ).encode("utf-8")
+
                 st.download_button(
                     "Download Automation History",
                     data=csv_data,
                     file_name="enquiryai_automation_history.csv",
                     mime="text/csv"
                 )
+
             else:
-                st.info("Execution history will appear here after the worker runs.")
+
+                st.info(
+                    "Execution history will appear here after the worker runs."
+                )
 
             st.divider()
+
             st.subheader("Latest Log Output")
+
             st.caption(f"Log file: {LOG_FILE}")
 
-            with st.expander("View raw automation log", expanded=False):
-                st.text(log_text[-12000:] if log_text else "Log file is empty.")
+            with st.expander(
+                "View raw automation log",
+                expanded=False
+            ):
+
+                st.text(
+                    log_text[-12000:]
+                    if log_text else "Log file is empty."
+                )
 
         except OSError as error:
-            st.error(f"Unable to read the automation log: {error}")
+
+            st.error(
+                f"Unable to read the automation log: {error}"
+            )
 
 
 # ==================================================
-# 8. ABOUT PAGE
+# 10. ABOUT PAGE
 # ==================================================
 
 elif page == "About":
@@ -1805,6 +2681,10 @@ elif page == "About":
     - Scheduled follow-up automation with duplicate prevention
     - Automation execution logging and analytics dashboard
     - Automation Control Center with manual execution and monitoring
+    - Automation failure tracking
+    - Lead Attention Center with prioritized customer recommendations
+    - Gemini-powered AI Lead Recommendations with contact priority,
+      reasoning, recommended actions and suggested customer messages
 
     ### Technologies
 
@@ -1824,4 +2704,6 @@ elif page == "About":
 
     EnquiryAI 2.0 - Intelligent Lead Management System
     """)
-    
+
+
+
